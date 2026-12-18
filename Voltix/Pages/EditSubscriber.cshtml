@@ -58,6 +58,75 @@
     </form>
 </div>
 
+<div class="vx-panel vx-form mt-3">
+    <h2 class="vx-panel__title mb-1">Device key (ESP32)</h2>
+    <p class="text-muted small mb-3">
+        The meter sends this key with every reading. Each meter has its own key.
+        If a key leaks, regenerate it and the old one stops working immediately.
+    </p>
+
+    @if (Model.NewDeviceKey != null)
+    {
+        <div class="vx-notice vx-notice--maintenance mb-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div>
+                <div class="vx-notice__title">Copy this key now</div>
+                <div class="vx-notice__msg">
+                    It is shown only once and cannot be shown again. Put it in the device as <code>ApiKey</code>,
+                    with meter number <strong>@Model.Input.MeterNumber</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group mb-3">
+            <input id="newDeviceKey" type="text" class="form-control font-monospace" readonly
+                   value="@Model.NewDeviceKey" autocomplete="off" />
+            <button id="copyKeyBtn" type="button" class="btn btn-outline-primary">
+                <i class="bi bi-clipboard"></i> Copy
+            </button>
+        </div>
+    }
+    else if (Model.DeviceKey.HasKey)
+    {
+        <p class="mb-3">
+            <i class="bi bi-key-fill me-1"></i>
+            A key is set. It starts with <code>@Model.DeviceKey.Hint…</code>
+            @if (Model.DeviceKey.CreatedAt.HasValue)
+            {
+                <span class="text-muted">· created @Model.DeviceKey.CreatedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+            }
+        </p>
+    }
+    else
+    {
+        <p class="text-muted mb-3">No key yet. This meter cannot send readings until you generate one.</p>
+    }
+
+    <form method="post" asp-page-handler="GenerateKey" asp-route-id="@Model.Input.Id"
+          onsubmit="return confirm('@(Model.DeviceKey.HasKey || Model.NewDeviceKey != null ? "Regenerate the key? The current key will stop working immediately." : "Generate a device key for this meter?")');">
+        <button type="submit" class="btn @(Model.DeviceKey.HasKey || Model.NewDeviceKey != null ? "btn-outline-danger" : "btn-primary")">
+            <i class="bi bi-arrow-repeat"></i>
+            @(Model.DeviceKey.HasKey || Model.NewDeviceKey != null ? "Regenerate key" : "Generate key")
+        </button>
+    </form>
+</div>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var btn = document.getElementById('copyKeyBtn');
+            if (!btn) return;
+            btn.addEventListener('click', async function () {
+                var input = document.getElementById('newDeviceKey');
+                try {
+                    await navigator.clipboard.writeText(input.value);
+                } catch (e) {
+                    input.select();
+                    document.execCommand('copy');
+                }
+                btn.innerHTML = '<i class="bi bi-check2"></i> Copied';
+            });
+        })();
+    </script>
 }

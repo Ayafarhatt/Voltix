@@ -25,5 +25,14 @@ namespace Voltix.Model
         public string? Email { get; set; }
 
         public string? PasswordHash { get; set; }
+
+        // Key el jehez (ESP32): bas el hash (SHA-256) w awwal 4 hrouf lal ta3rif. El plain key ma byetkhazzan abadan.
+        [MaxLength(32)]
+        public byte[]? DeviceKeyHash { get; set; }
+
+        [StringLength(8)]
+        public string? DeviceKeyHint { get; set; }
+
+        public DateTime? DeviceKeyCreatedAt { get; set; }   // UTC
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Voltix.Data;
 using Voltix.DTO;
@@ -7,7 +8,7 @@ using Voltix.Services;
 
 namespace Voltix.Controllers
 {
-    
+
      [ApiController]
      [Route("api/[controller]")]
      public class MeterReadingsController:ControllerBase
@@ -15,24 +16,39 @@ namespace Voltix.Controllers
         private readonly AppDbContext _context;
         private readonly IUsageAlertService _usageAlerts;
         private readonly IRealtimeNotifier _notifier;
-        private const string API_KEY = "Voltix-Secret-Key-2026";
-        public MeterReadingsController(AppDbContext context, IUsageAlertService usageAlerts, IRealtimeNotifier notifier)
+        private readonly IDeviceKeyService _deviceKeys;
+        private readonly DevicePushRateLimiter _meterLimiter;
+        public MeterReadingsController(
+            AppDbContext context,
+            IUsageAlertService usageAlerts,
+            IRealtimeNotifier notifier,
+            IDeviceKeyService deviceKeys,
+            DevicePushRateLimiter meterLimiter)
         {
             _context = context;
             _usageAlerts = usageAlerts;
             _notifier = notifier;
+            _deviceKeys = deviceKeys;
+            _meterLimiter = meterLimiter;
         }
         [HttpPost("push")]
+        [EnableRateLimiting("DevicePushIp")]
         public async Task<IActionResult> PushReading([FromBody] ArduinoReadingDto dto)
         {
-            if(dto.ApiKey != API_KEY)
+            // Key ghalat, meter gher mawjoud/gher active, aw ma fi key: nafs el jawab, la ma yetkashaf raqm meter
+            var subscriber = await _deviceKeys.AuthenticateAsync(dto.MeterNumber, dto.ApiKey);
+            if (subscriber == null)
             {
-                return Unauthorized(new { message = "Invalid API Key." });
+                return Unauthorized(new { message = "Invalid device credentials." });
             }
-            var subscriber=await _context.Subscribers.FirstOrDefaultAsync(s => s.MeterNumber == dto.MeterNumber && s.isActive);
-            if (subscriber == null) {
-                return NotFound(new { message = "Active subscriber with this meter number was not found." });
+
+            // Bas ba3d ma el key yetsha77a2: ma 7ada ye2dar yqafel jehez ghayro
+            if (!_meterLimiter.TryAcquire(subscriber.MeterNumber, out var retryAfter))
+            {
+                Response.Headers.RetryAfter = ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString();
+                return StatusCode(StatusCodes.Status429TooManyRequests, new { message = "Too many requests for this meter." });
             }
+
             var lastReading = await _context.MeterReadings
                 .Where(r => r.SubscriberId == subscriber.Id)
                 .OrderByDescending(r => r.ReadingDate)
@@ -68,7 +84,7 @@ namespace Voltix.Controllers
 
                 );
         }
-        
+
      }
-    
+
 }

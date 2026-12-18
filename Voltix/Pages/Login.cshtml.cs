@@ -3,18 +3,24 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 using Voltix.Services;
 using Voltix.ViewModels;
 
 namespace Voltix.Pages
 {
+    [EnableRateLimiting("LoginIp")]
     public class LoginModel : PageModel
     {
-        private readonly IAuthService _authService;
+        private const string Scope = "owner";
 
-        public LoginModel(IAuthService authService)
+        private readonly IAuthService _authService;
+        private readonly ILoginThrottle _throttle;
+
+        public LoginModel(IAuthService authService, ILoginThrottle throttle)
         {
             _authService = authService;
+            _throttle = throttle;
         }
 
         [BindProperty]
@@ -31,13 +37,24 @@ namespace Voltix.Pages
                 return Page();
             }
 
+            var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+
+            if (_throttle.IsLockedOut(Scope, Input.Email, ip))
+            {
+                ErrorMessage = "Too many attempts. Please try again in a few minutes.";
+                return Page();
+            }
+
             var owner = await _authService.AuthenticateAsync(Input.Email, Input.Password);
 
             if (owner == null)
             {
+                _throttle.RegisterFailure(Scope, Input.Email, ip);
                 ErrorMessage = "Invalid email or password!";
                 return Page();
             }
+
+            _throttle.Reset(Scope, Input.Email, ip);
 
             var claims = new List<Claim>
             {

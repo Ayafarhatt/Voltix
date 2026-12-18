@@ -88,9 +88,7 @@ namespace Voltix.Services
             if (meterExists)
                 throw new InvalidOperationException("A subscriber with this meter number already exists.");
 
-            subscriberToUpdate.FirstName = subscriber.FirstName;
-            subscriberToUpdate.LastName = subscriber.LastName;
-            subscriberToUpdate.FatherName = subscriber.FatherName;
+            // El asma2 thabte: ma mnakhod ay esm men el form (el input readonly bas yenfa3 yetghayyar bel dev tools)
             subscriberToUpdate.PhoneNumber = subscriber.PhoneNumber;
             subscriberToUpdate.MeterNumber = subscriber.MeterNumber;
             subscriberToUpdate.Amperage = subscriber.Amperage;

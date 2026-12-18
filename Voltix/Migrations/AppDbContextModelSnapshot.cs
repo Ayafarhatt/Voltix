@@ -295,6 +295,17 @@ namespace Voltix.Migrations
                     b.Property<double>("Amperage")
                         .HasColumnType("float");
 
+                    b.Property<DateTime?>("DeviceKeyCreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("DeviceKeyHash")
+                        .HasMaxLength(32)
+                        .HasColumnType("varbinary(32)");
+
+                    b.Property<string>("DeviceKeyHint")
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");

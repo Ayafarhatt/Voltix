@@ -1,16 +1,43 @@
 ﻿@page
 @model PrivacyModel
 @{
+    Layout = "_AuthLayout";
     ViewData["Title"] = "Privacy";
 }
 
-<div class="vx-pagehead">
-    <div>
-        <h1 class="h2">Privacy policy</h1>
-        <p class="text-muted mb-0">How Voltix handles your information.</p>
-    </div>
-</div>
+<h1 class="h3 mb-1">Privacy</h1>
+<p class="text-muted">How Voltix handles your information.</p>
 
-<div class="vx-panel vx-narrow">
-    <p class="mb-0">Use this page to detail your site's privacy policy.</p>
-</div>
+<h2 class="h6 mt-4">What we store</h2>
+<ul>
+    <li><strong>Generator owners:</strong> name, generator name, email and a hashed password (we never keep the password itself).</li>
+    <li><strong>Subscribers:</strong> name, phone number, email (if you set one), meter number, amperage and a hashed password.</li>
+    <li><strong>Usage and billing:</strong> meter readings, bills, and the payments made against them (amount, date, method and a payment reference).</li>
+    <li><strong>Support:</strong> the reports and replies exchanged between a subscriber and their generator owner.</li>
+</ul>
+
+<h2 class="h6 mt-4">Card payments</h2>
+<p>
+    Online payments are handled by <strong>Stripe</strong>. You enter your card details on Stripe's page, not on ours.
+    Voltix does not receive or store your card number. We only keep the amount and a reference that Stripe returns.
+</p>
+
+<h2 class="h6 mt-4">Who can see your data</h2>
+<p>
+    A subscriber sees their own readings, bills and payments. A generator owner sees the data of their own subscribers only.
+    We do not sell your data or use it for advertising.
+</p>
+
+<h2 class="h6 mt-4">Cookies and third parties</h2>
+<ul>
+    <li>We use cookies only to keep you signed in and to protect forms from forgery. There are no advertising or tracking cookies.</li>
+    <li>Pages load fonts and styles from Google Fonts and jsDelivr, so those services can see your IP address when you open a page.</li>
+</ul>
+
+<h2 class="h6 mt-4">Your data</h2>
+<p>
+    Records are kept while the subscription is active so bills and history stay accurate.
+    To correct or delete your information, ask your generator owner.
+</p>
+
+<a class="btn btn-outline-secondary mt-3" href="javascript:history.back()"><i class="bi bi-arrow-left"></i> Back</a>
