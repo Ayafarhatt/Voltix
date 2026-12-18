@@ -1,0 +1,98 @@
+﻿@page
+@model Voltix.Pages.IssuesModel
+@using Voltix.DTO
+@using Voltix.Model
+@{
+    ViewData["Title"] = "Issues";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h2">Issues</h1>
+        <p class="text-muted mb-0">Problems your subscribers reported. Reply, then mark them resolved.</p>
+    </div>
+
+    <div class="vx-seg" role="group" aria-label="Filter issues">
+        <a asp-page="/Issues" asp-route-filter="Open" class="@(Model.Filter == IssueFilter.Open ? "active" : "")">Open</a>
+        <a asp-page="/Issues" asp-route-filter="Resolved" class="@(Model.Filter == IssueFilter.Resolved ? "active" : "")">Resolved</a>
+        <a asp-page="/Issues" asp-route-filter="All" class="@(Model.Filter == IssueFilter.All ? "active" : "")">All</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div id="issuesList">
+    @if (!Model.Issues.Any())
+    {
+        <div class="vx-panel vx-empty">
+            <i class="bi bi-chat-left-text"></i>
+            @(Model.Filter == IssueFilter.Open ? "No open reports. Nice." : "Nothing here.")
+        </div>
+    }
+    else
+    {
+        <div class="d-grid gap-3">
+            @foreach (var i in Model.Issues)
+            {
+                <div class="vx-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <div class="fw-bold">
+                                @i.SubscriberName
+                                <span class="badge bg-secondary font-monospace ms-1">@i.MeterNumber</span>
+                            </div>
+                            <div class="small text-muted">@i.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                        <span class="badge @(i.Status == IssueStatus.Resolved ? "bg-success" : i.Status == IssueStatus.Seen ? "bg-info" : "bg-warning")">@i.Status</span>
+                    </div>
+
+                    <h2 class="h6 mb-1">@i.Subject</h2>
+                    <p class="mb-3" style="white-space: pre-line;">@i.Message</p>
+
+                    @if (!string.IsNullOrEmpty(i.OwnerReply))
+                    {
+                        <div class="vx-reply mb-3">
+                            <small>Your reply · @i.RepliedAt?.ToString("dd/MM HH:mm")</small>
+                            @i.OwnerReply
+                        </div>
+                    }
+
+                    @if (i.Status != IssueStatus.Resolved)
+                    {
+                        <form method="post">
+                            <input type="hidden" name="id" value="@i.Id" />
+                            <input type="hidden" name="Filter" value="@Model.Filter" />
+                            <textarea name="reply" class="form-control mb-2" rows="2" maxlength="1000" placeholder="Write a reply..."></textarea>
+                            <div class="d-flex flex-wrap justify-content-end gap-2">
+                                <button type="submit" asp-page-handler="Resolve" class="btn btn-outline-secondary">Mark resolved</button>
+                                <button type="submit" asp-page-handler="Reply" class="btn btn-primary">Send reply</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        VoltixLive.on('issuesChanged', function () {
+            VoltixLive.refreshRegion('#issuesList');
+        });
+    </script>
+}

@@ -1,0 +1,141 @@
+﻿@page
+@model Voltix.Pages.ReadingsHistoryModel
+@{
+    ViewData["Title"] = "Meter Readings History";
+}
+@{
+    // akhir 60 reading, men el a2dam la el ajdad, la yetla3 el graph bel tartib el sa7
+    var chartRows = Model.Readings
+        .OrderByDescending(r => r.ReadingDate)
+        .Take(60)
+        .OrderBy(r => r.ReadingDate)
+        .ToList();
+
+    var chartLabels = chartRows
+        .Select(r => r.ReadingDate.ToLocalTime().ToString("dd/MM HH:mm"))
+        .ToList();
+
+    // khat la kell meter; el qiyam null la2an hal meter ma 3ando reading bel wa2t hayda
+    var chartSeries = chartRows
+        .GroupBy(r => r.Subscriber?.MeterNumber ?? "?")
+        .Select(g => new
+        {
+            meter = g.Key,
+            name = ((g.First().Subscriber?.FirstName ?? "") + " " + (g.First().Subscriber?.LastName ?? "")).Trim(),
+            consumption = chartRows
+                .Select(r => (r.Subscriber?.MeterNumber ?? "?") == g.Key ? (double?)Math.Round(r.Consumption, 2) : null)
+                .ToList(),
+            reading = chartRows
+                .Select(r => (r.Subscriber?.MeterNumber ?? "?") == g.Key ? (double?)Math.Round(r.CurrentReading, 2) : null)
+                .ToList()
+        })
+        .ToList();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-clock-history me-2"></i>Meter Readings History</h2>
+        <a asp-page="/AddManualReading" class="btn btn-success">
+            + Add Manual Reading
+        </a>
+    </div>
+    <hr />
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="text" asp-for="MeterNumberFilter" class="form-control" placeholder="Search by Meter Number (e.g. 100)..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.MeterNumberFilter))
+        {
+            <div class="col-md-2">
+                <a asp-page="/ReadingsHistory" class="btn btn-outline-secondary w-100">Clear Filter</a>
+            </div>
+        }
+    </form>
+    <div id="liveHistory">
+    @if (chartRows.Any())
+    {
+        <div class="vx-panel mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h5 class="mb-0">Consumption over time</h5>
+                    <div class="small text-muted">Last @chartRows.Count readings</div>
+                </div>
+                <div class="vx-seg" role="group" aria-label="Chart type">
+                    <button type="button" class="active" data-metric="consumption">Consumption</button>
+                    <button type="button" data-metric="reading">Meter reading</button>
+                </div>
+            </div>
+            <div style="position: relative; height: 300px;">
+                <canvas id="readingsChart" role="img" aria-label="Chart of meter readings over time"
+                        data-vx-chart="multi" data-vx-toggle="true"
+                        data-vx-chart-data="@Json.Serialize(new { labels = chartLabels, series = chartSeries }).ToString()"></canvas>
+            </div>
+        </div>
+    }
+   
+    <div class="table-responsive shadow-sm rounded border">
+        <table class="table table-hover table-striped mb-0 text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Subscriber Name</th>
+                    <th>Meter No.</th>
+                    <th>Previous (kWh)</th>
+                    <th>Current (kWh)</th>
+                    <th>Consumption (kWh)</th>
+                    <th>Date & Time</th>
+                    <th>Source Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Readings.Any())
+                {
+                    @foreach (var reading in Model.Readings)
+                    {
+                        <tr>
+                            <td>@reading.Id</td>
+                            <td>@reading.Subscriber?.FirstName @reading.Subscriber?.LastName</td>
+                            <td><span class="badge bg-light text-dark border">@reading.Subscriber?.MeterNumber</span></td>
+                            <td>@reading.PreviousReading.ToString("N1")</td>
+                            <td>@reading.CurrentReading.ToString("N1")</td>
+                            <td class="fw-bold text-primary">@reading.Consumption.ToString("N1")</td>
+                            <td>@reading.ReadingDate.ToLocalTime().ToString("g")</td>
+                            <td>
+                                @if (reading.IsAutomated)
+                                {
+                                    <span class="badge bg-primary"><i class="bi bi-cpu me-1"></i>Automated</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-pencil-square me-1"></i>Manual</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-muted py-4">
+                            No meter readings found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        VoltixLive.on('readingAdded', function () {
+            VoltixLive.refreshRegion('#liveHistory');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="~/js/reading-chart.js" asp-append-version="true"></script>
+}

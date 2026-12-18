@@ -1,0 +1,303 @@
+﻿@page
+@model Voltix.Pages.PaymentsManagementModel
+@using Voltix.Model
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h2">Payments</h1>
+        <p class="text-muted mb-0">Collect cash and keep an eye on online payments.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<ul class="nav vx-tabs" id="paymentTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="pending-cash-tab" data-bs-toggle="tab" data-bs-target="#pending-cash" type="button" role="tab">
+            <i class="bi bi-cash-stack"></i>Pending cash
+            <span id="badgePending" class="badge bg-warning rounded-pill">@Model.PendingCashInvoices.Count</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="online-tab" data-bs-toggle="tab" data-bs-target="#online" type="button" role="tab">
+            <i class="bi bi-credit-card"></i>Online
+            <span id="badgeOnline" class="badge bg-info rounded-pill">@Model.StripePayments.Count</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="paid-cash-tab" data-bs-toggle="tab" data-bs-target="#paid-cash" type="button" role="tab">
+            <i class="bi bi-check-all"></i>Cash history
+            <span id="badgeCash" class="badge bg-secondary rounded-pill">@Model.PaidCashInvoices.Count</span>
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="paymentTabsContent">
+
+    <div class="tab-pane fade show active" id="pending-cash" role="tabpanel">
+        <div id="livePendingCash">
+        <div class="table-responsive shadow-sm rounded border">
+            <table class="table table-hover align-middle mb-0 text-center">
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Meter</th>
+                        <th>Issued</th>
+                        <th>Total ($)</th>
+                        <th>Paid ($)</th>
+                        <th>Remaining ($)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.PendingCashInvoices.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="vx-empty">
+                                <i class="bi bi-inbox"></i>
+                                No pending cash collections.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var inv in Model.PendingCashInvoices)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@inv.Id</td>
+                                <td><span class="badge bg-secondary font-monospace">@inv.MeterNumber</span></td>
+                                <td>@inv.IssueDate.ToString("yyyy-MM-dd")</td>
+                                <td class="text-muted">$@inv.TotalAmount.ToString("F2")</td>
+                                <td class="@(inv.AmountPaid > 0 ? "text-success fw-semibold" : "text-muted")">$@inv.AmountPaid.ToString("F2")</td>
+                                <td>
+                                    <div class="fw-bold">$@inv.Remaining.ToString("F2")</div>
+                                    @if (inv.AmountPaid > 0)
+                                    {
+                                        <span class="badge bg-warning text-dark">Partial</span>
+                                        <div class="small text-muted">Paid online $@inv.AmountPaid.ToString("F2")</div>
+                                    }
+                                </td>
+                                <td>
+                                    <form method="post" asp-page-handler="MarkAsPaid" class="d-flex gap-2 justify-content-center"
+                                          onsubmit="var b = this.querySelector('button[type=submit]'); b.disabled = true;">
+                                        <input type="hidden" name="invoiceId" value="@inv.Id" />
+                                        <input type="text" name="notes" class="form-control form-control-sm" style="max-width: 180px;" placeholder="Optional note..." />
+                                        <button type="submit" class="btn btn-sm btn-success"
+                                                onclick="return confirm('Confirm you collected $@inv.Remaining.ToString("F2") in cash for Invoice #@inv.Id?');">
+                                            <i class="bi bi-check-lg"></i>Mark as paid
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="online" role="tabpanel">
+        <div id="liveOnlineTable">
+        <h2 class="vx-panel__title mb-2">Online payments (Stripe)</h2>
+        <div class="table-responsive shadow-sm rounded border mb-4">
+            <table class="table table-hover align-middle mb-0 text-center">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Invoice #</th>
+                        <th>Subscriber</th>
+                        <th>Method</th>
+                        <th>Paid ($)</th>
+                        <th>Applied ($)</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.StripePayments.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="vx-empty">
+                                <i class="bi bi-credit-card-2-front"></i>
+                                No online payments yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var p in Model.StripePayments)
+                        {
+                            <tr>
+                                <td>@p.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="fw-bold">#@p.InvoiceId</td>
+                                <td>
+                                    @p.SubscriberName
+                                    <div class="small text-muted font-monospace">@p.MeterNumber</div>
+                                </td>
+                                <td><span class="badge bg-info">@p.Method.Label()</span></td>
+                                <td class="fw-bold">$@p.Amount.ToString("F2")</td>
+                                <td class="fw-bold text-success">$@p.AppliedAmount.ToString("F2")</td>
+                                <td class="text-muted small font-monospace">
+                                    @(p.Reference ?? "N/A")
+                                    @if (p.ExcessAmount > 0)
+                                    {
+                                        <div class="text-danger fw-semibold">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            Overpaid by $@p.ExcessAmount.ToString("F2"): refund it in Stripe
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="vx-panel__title mb-2">Invoices (online subscribers)</h2>
+        <div class="table-responsive shadow-sm rounded border">
+            <table class="table table-hover align-middle mb-0 text-center">
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Meter</th>
+                        <th>Method</th>
+                        <th>Amount ($)</th>
+                        <th>Status</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.OnlineInvoices.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="vx-empty">
+                                <i class="bi bi-credit-card-2-front"></i>
+                                No online transactions yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var inv in Model.OnlineInvoices)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@inv.Id</td>
+                                <td><span class="badge bg-secondary font-monospace">@inv.MeterNumber</span></td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        @(inv.PaymentMethod.HasValue ? inv.PaymentMethod.Value.Label() : "Online pending")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">$@((inv.IsPaid ? inv.TotalAmount : inv.Remaining).ToString("F2"))</div>
+                                    @if (!inv.IsPaid && inv.AmountPaid > 0)
+                                    {
+                                        <div class="small text-muted">of $@inv.TotalAmount.ToString("F2")</div>
+                                    }
+                                </td>
+                                <td>
+                                    @if (inv.IsPaid)
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Paid</span>
+                                    }
+                                    else if (inv.AmountPaid > 0)
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-pie-chart me-1"></i>Partial</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning"><i class="bi bi-hourglass-split me-1"></i>Awaiting payment</span>
+                                    }
+                                </td>
+                                <td class="text-muted small font-monospace">@(inv.TransactionReference ?? "N/A")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="paid-cash" role="tabpanel">
+        <div id="liveCashHistory">
+        <div class="table-responsive shadow-sm rounded border">
+            <table class="table table-hover align-middle mb-0 text-center">
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Meter</th>
+                        <th>Total ($)</th>
+                        <th>Cash ($)</th>
+                        <th>Online ($)</th>
+                        <th>Paid on</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.PaidCashInvoices.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="vx-empty">
+                                <i class="bi bi-journal-check"></i>
+                                No paid cash invoices yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var inv in Model.PaidCashInvoices)
+                        {
+                            <tr>
+                                <td class="fw-bold">
+                                    #@inv.InvoiceId
+                                    @if (inv.IsSplit)
+                                    {
+                                        <span class="badge bg-info ms-1">Split</span>
+                                    }
+                                </td>
+                                <td><span class="badge bg-secondary font-monospace">@inv.MeterNumber</span></td>
+                                <td class="text-muted">$@inv.TotalAmount.ToString("F2")</td>
+                                <td class="fw-bold text-success">$@inv.CashAmount.ToString("F2")</td>
+                                <td class="@(inv.OnlineAmount > 0 ? "fw-semibold" : "text-muted")">$@inv.OnlineAmount.ToString("F2")</td>
+                                <td>@(inv.PaidAt?.ToString("yyyy-MM-dd HH:mm") ?? "N/A")</td>
+                                <td class="text-muted small">@(inv.Note ?? "N/A")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Region la kell tab (w el badges) bidoun ma nlams el tabs nafsa: el active tab ma byetghayyar.
+        // Pending cash la hal (fiha text box lal note): iza fi note maktoub byetla3 el pill bas la hal region.
+        VoltixLive.on('paymentReceived', function () {
+            VoltixLive.refreshRegion(['#livePendingCash', '#badgePending']);
+            VoltixLive.refreshRegion(['#liveOnlineTable', '#liveCashHistory', '#badgeOnline', '#badgeCash']);
+        });
+    </script>
+}

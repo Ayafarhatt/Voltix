@@ -1,0 +1,67 @@
+﻿@{
+    var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string On(string page) =>
+        current.StartsWith(page, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <title>@ViewData["Title"] - Voltix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/voltix.css" asp-append-version="true" />
+</head>
+<body class="vx-portal">
+    <header class="vx-ptop">
+        <div class="vx-ptop__inner">
+            <a class="vx-brand" asp-area="Portal" asp-page="/Index">
+                <span class="vx-brand__mark"><i class="bi bi-lightning-charge-fill"></i></span>Voltix
+            </a>
+
+            <nav class="vx-pnav d-none d-md-flex" aria-label="Main">
+                <a class="@On("/Index")" asp-area="Portal" asp-page="/Index">Dashboard</a>
+                <a class="@On("/Bills")" asp-area="Portal" asp-page="/Bills/Index">Bills</a>
+                <a class="@On("/Readings")" asp-area="Portal" asp-page="/Readings">Readings</a>
+                <a class="@On("/Support")" asp-area="Portal" asp-page="/Support">Help</a>
+                <a class="@On("/Profile")" asp-area="Portal" asp-page="/Profile">Profile</a>
+            </nav>
+
+            <div class="vx-ptop__user ms-auto">
+                <span class="d-none d-md-inline">@User.Identity?.Name</span>
+                <form method="post" asp-area="Portal" asp-page="/Logout" class="d-inline">
+                    <button type="submit" class="vx-iconbtn" aria-label="Logout" title="Logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="vx-pmain">
+        @if (TempData["PortalMessage"] is string portalMessage)
+        {
+            <div class="alert alert-success">@portalMessage</div>
+        }
+        @RenderBody()
+    </main>
+
+    <nav class="vx-tabbar d-md-none" aria-label="Main">
+        <a class="@On("/Index")" asp-area="Portal" asp-page="/Index"><i class="bi bi-grid-1x2"></i>Home</a>
+        <a class="@On("/Bills")" asp-area="Portal" asp-page="/Bills/Index"><i class="bi bi-receipt"></i>Bills</a>
+        <a class="@On("/Readings")" asp-area="Portal" asp-page="/Readings"><i class="bi bi-activity"></i>Readings</a>
+        <a class="@On("/Support")" asp-area="Portal" asp-page="/Support"><i class="bi bi-chat-dots"></i>Help</a>
+        <a class="@On("/Profile")" asp-area="Portal" asp-page="/Profile"><i class="bi bi-person"></i>Profile</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/live.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

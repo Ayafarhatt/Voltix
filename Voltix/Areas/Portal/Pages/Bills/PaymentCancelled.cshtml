@@ -1,0 +1,20 @@
+@page
+@model Voltix.Areas.Portal.Pages.Bills.PaymentCancelledModel
+@{
+    ViewData["Title"] = "Payment cancelled";
+    var b = Model.Bill;
+}
+
+<div class="vx-narrow">
+    <div class="vx-panel text-center">
+        <div class="vx-notice vx-notice--maintenance mb-3 text-start" role="status">
+            <i class="bi bi-x-circle-fill"></i>
+            <div>
+                <div class="vx-notice__title">Payment cancelled</div>
+                <div class="vx-notice__msg">You were not charged. You can try again whenever you like.</div>
+            </div>
+        </div>
+
+        <a class="btn btn-primary" asp-area="Portal" asp-page="/Bills/Details" asp-route-id="@b.Id">Back to bill #@b.Id</a>
+    </div>
+</div>

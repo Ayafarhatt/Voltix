@@ -1,0 +1,117 @@
+﻿@using System.Security.Claims
+@inject Voltix.Services.IIssueService IssueService
+@{
+    var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string On(params string[] pages) =>
+        Array.Exists(pages, p => current.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+
+    // 3adad el mashakel el maftouha (lal badge)
+    var openIssues = 0;
+    if (User.IsInRole("Owner") && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var ownerId))
+    {
+        openIssues = await IssueService.CountOpenAsync(ownerId);
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Voltix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/voltix.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Voltix.styles.css" asp-append-version="true" />
+</head>
+<body class="vx-app">
+    <div class="vx-scrim" data-vx-toggle></div>
+
+    <aside class="vx-sidebar" aria-label="Main navigation">
+        <a class="vx-brand mb-4 px-2" asp-area="" asp-page="/Index">
+            <span class="vx-brand__mark"><i class="bi bi-lightning-charge-fill"></i></span>Voltix
+        </a>
+
+        <nav class="vx-nav">
+            <a class="@On("/Index")" asp-area="" asp-page="/Index">
+                <i class="bi bi-house-door"></i>Home
+            </a>
+            <a class="@On("/SubscribersList", "/CreateSubscriber", "/EditSubscriber")" asp-area="" asp-page="/SubscribersList">
+                <i class="bi bi-people"></i>Subscribers
+            </a>
+            <a class="@On("/ReadingsHistory", "/AddManualReading")" asp-area="" asp-page="/ReadingsHistory">
+                <i class="bi bi-speedometer2"></i>Readings
+            </a>
+            <a class="@On("/GenerateInvoice")" asp-area="" asp-page="/GenerateInvoice">
+                <i class="bi bi-receipt"></i>Invoices
+            </a>
+            <a class="@On("/PaymentsManagement")" asp-area="" asp-page="/PaymentsManagement">
+                <i class="bi bi-credit-card"></i>Payments
+            </a>
+            <a class="@On("/Announcements")" asp-area="" asp-page="/Announcements">
+                <i class="bi bi-megaphone"></i>Announcements
+            </a>
+            <a class="@On("/Issues")" asp-area="" asp-page="/Issues">
+                <i class="bi bi-chat-left-text"></i>Issues
+                <span class="vx-count" id="issueBadge" @(openIssues > 0 ? "" : "hidden")>@openIssues</span>
+            </a>
+            <a class="@On("/Tariffs")" asp-area="" asp-page="/Tariffs">
+                <i class="bi bi-tag"></i>Tariffs
+            </a>
+        </nav>
+
+        <nav class="vx-nav vx-nav--foot">
+            <a class="@On("/Profile")" asp-area="" asp-page="/Profile">
+                <i class="bi bi-person-circle"></i>My Profile
+            </a>
+            <form method="get" asp-page="/Logout">
+                <button type="submit" class="vx-danger"><i class="bi bi-box-arrow-right"></i>Logout</button>
+            </form>
+        </nav>
+    </aside>
+
+    <div class="vx-content">
+        <header class="vx-topbar">
+            <button type="button" class="vx-burger" data-vx-toggle aria-label="Open menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <a class="vx-brand" asp-area="" asp-page="/Index">
+                <span class="vx-brand__mark"><i class="bi bi-lightning-charge-fill"></i></span>Voltix
+            </a>
+        </header>
+
+        <main class="vx-main" role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="~/js/live.js" asp-append-version="true"></script>
+    <script>
+        VoltixLive.on('issuesChanged', function (count) {
+            var badge = document.getElementById('issueBadge');
+            if (!badge) return;
+            badge.textContent = count;
+            badge.hidden = !(count > 0);
+        });
+    </script>
+    <script>
+            (function () {
+                var body = document.body;
+                document.querySelectorAll('[data-vx-toggle]').forEach(function (el) {
+                    el.addEventListener('click', function () { body.classList.toggle('vx-nav-open'); });
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') body.classList.remove('vx-nav-open');
+                });
+            })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

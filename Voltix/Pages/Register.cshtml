@@ -1,0 +1,56 @@
+﻿@page
+@model Voltix.Pages.RegisterModel
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Create owner account";
+    ViewData["Pitch"] = "Set up your generator in a couple of minutes.";
+    ViewData["PitchSub"] = "Add your subscribers, set your tariffs, and let the meters do the counting.";
+}
+
+<h1 class="h3 mb-1">Create your account</h1>
+<p class="text-muted mb-4">Register your generator to get started.</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-circle me-1"></i>@Model.ErrorMessage
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Input.Name" class="form-label">Full name</label>
+        <input asp-for="Input.Name" type="text" class="form-control" placeholder="Your full name" autocomplete="name" />
+        <span asp-validation-for="Input.Name" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.GeneratorName" class="form-label">Generator / business name</label>
+        <input asp-for="Input.GeneratorName" type="text" class="form-control" placeholder="e.g. Al-Nour Generator" />
+        <span asp-validation-for="Input.GeneratorName" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label">Email address</label>
+        <input asp-for="Input.Email" type="email" class="form-control" placeholder="name@example.com" autocomplete="email" />
+        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Password" class="form-label">Password</label>
+        <input asp-for="Input.Password" type="password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password" />
+        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="Input.ConfirmPassword" class="form-label">Confirm password</label>
+        <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Repeat your password" autocomplete="new-password" />
+        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100">Create account</button>
+</form>
+
+<p class="text-muted small text-center mt-4 mb-0">
+    Already have an account? <a asp-page="/Login" class="fw-semibold">Sign in</a>
+</p>

@@ -1,0 +1,91 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.SupportModel
+@using Voltix.Model
+@{
+    ViewData["Title"] = "Help";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h3 mb-1">Help</h1>
+        <p class="text-muted mb-0">Something wrong with your power or your bill? Tell your generator owner.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+
+    <div class="col-lg-5">
+        <div class="vx-panel">
+            <h2 class="vx-panel__title">Report a problem</h2>
+            <p class="vx-panel__sub">Your generator owner will see it and can reply here.</p>
+
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Subject" class="form-label">What is it about?</label>
+                    <input asp-for="Input.Subject" class="form-control" maxlength="120" placeholder="e.g. No power since this morning" />
+                    <span asp-validation-for="Input.Subject" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Message" class="form-label">Details</label>
+                    <textarea asp-for="Input.Message" class="form-control" rows="5" maxlength="2000"
+                              placeholder="Tell us what's happening..."></textarea>
+                    <span asp-validation-for="Input.Message" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-send-fill"></i>Send report
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7" id="reportsList">
+        <h2 class="h5 mb-3">My reports</h2>
+
+        @if (!Model.Reports.Any())
+        {
+            <div class="vx-panel vx-empty">
+                <i class="bi bi-chat-dots"></i>
+                No reports yet.
+            </div>
+        }
+        else
+        {
+            <div class="d-grid gap-3">
+                @foreach (var r in Model.Reports)
+                {
+                    <div class="vx-panel">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <h3 class="h6 mb-0">@r.Subject</h3>
+                            <span class="badge @(r.Status == IssueStatus.Resolved ? "bg-success" : r.Status == IssueStatus.Seen ? "bg-info" : "bg-secondary")">
+                                @(r.Status == IssueStatus.Open ? "Sent" : r.Status.ToString())
+                            </span>
+                        </div>
+                        <div class="small text-muted mb-2">@r.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                        <p class="mb-0" style="white-space: pre-line;">@r.Message</p>
+
+                        @if (!string.IsNullOrEmpty(r.OwnerReply))
+                        {
+                            <div class="vx-reply mt-3">
+                                <small>Reply from your generator owner · @r.RepliedAt?.ToString("dd/MM HH:mm")</small>
+                                @r.OwnerReply
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        VoltixLive.on('issueUpdated', function () {
+            VoltixLive.refreshRegion('#reportsList');
+        });
+    </script>
+}

@@ -1,0 +1,1764 @@
+﻿/* ==========================================================
+   VOLTIX DESIGN SYSTEM
+   ========================================================== */
+
+:root {
+    /* Blue (el asase) */
+    --vx-blue: #2160E8;
+    --vx-blue-600: #1A4FC4;
+    --vx-blue-700: #143E9C;
+    --vx-blue-100: #D9E4FC;
+    --vx-blue-50: #EEF3FE;
+    /* Text */
+    --vx-ink: #0E2240;
+    --vx-muted: #5B6B86;
+    --vx-faint: #8D9BB3;
+    /* Surfaces */
+    --vx-bg: #F3F6FC;
+    --vx-surface: #FFFFFF;
+    --vx-line: #E2E8F3;
+    /* Spark: bas lal bolt w lal "live" */
+    --vx-spark: #FFC83D;
+    /* Status */
+    --vx-ok: #0B8A5E;
+    --vx-ok-bg: #E2F5EC;
+    --vx-ok-line: #BFE8D6;
+    --vx-bad: #CF2E36;
+    --vx-bad-bg: #FCE9EA;
+    --vx-bad-line: #F5C6C9;
+    --vx-warn: #8F5A00;
+    --vx-warn-bg: #FFF3D6;
+    --vx-warn-line: #F6DFA2;
+    --vx-info: #0B6E99;
+    --vx-info-bg: #E1F3FA;
+    --vx-info-line: #B8E0EF;
+    /* Shape */
+    --vx-r-sm: 10px;
+    --vx-r: 16px;
+    --vx-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Bootstrap variables */
+    --bs-body-font-family: var(--vx-font);
+    --bs-body-color: var(--vx-ink);
+    --bs-body-bg: var(--vx-bg);
+    --bs-border-color: var(--vx-line);
+    --bs-primary: #2160E8;
+    --bs-primary-rgb: 33, 96, 232;
+    --bs-link-color: #2160E8;
+    --bs-link-color-rgb: 33, 96, 232;
+    --bs-link-hover-color: #1A4FC4;
+    --bs-success: #0B8A5E;
+    --bs-success-rgb: 11, 138, 94;
+    --bs-danger: #CF2E36;
+    --bs-danger-rgb: 207, 46, 54;
+}
+
+/* ---------- Base ---------- */
+html {
+    font-size: 15px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    font-family: var(--vx-font);
+    background: var(--vx-bg);
+    color: var(--vx-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--vx-ink);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.text-muted {
+    color: var(--vx-muted) !important;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(33, 96, 232, .35);
+    outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    --bs-btn-border-radius: var(--vx-r-sm);
+    --bs-btn-font-weight: 600;
+    --bs-btn-padding-y: .55rem;
+    --bs-btn-padding-x: 1.1rem;
+    transition: background-color .15s, border-color .15s, color .15s, transform .1s;
+}
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+.btn-sm {
+    --bs-btn-padding-y: .35rem;
+    --bs-btn-padding-x: .8rem;
+    --bs-btn-border-radius: 8px;
+}
+
+.btn-lg {
+    --bs-btn-border-radius: 12px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--vx-blue);
+    --bs-btn-border-color: var(--vx-blue);
+    --bs-btn-hover-bg: var(--vx-blue-600);
+    --bs-btn-hover-border-color: var(--vx-blue-600);
+    --bs-btn-active-bg: var(--vx-blue-700);
+    --bs-btn-active-border-color: var(--vx-blue-700);
+    --bs-btn-disabled-bg: var(--vx-blue);
+    --bs-btn-disabled-border-color: var(--vx-blue);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--vx-blue);
+    --bs-btn-border-color: var(--vx-blue-100);
+    --bs-btn-hover-bg: var(--vx-blue-50);
+    --bs-btn-hover-color: var(--vx-blue-600);
+    --bs-btn-hover-border-color: var(--vx-blue);
+    --bs-btn-active-bg: var(--vx-blue-100);
+    --bs-btn-active-color: var(--vx-blue-700);
+    --bs-btn-active-border-color: var(--vx-blue);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--vx-ok);
+    --bs-btn-border-color: var(--vx-ok);
+    --bs-btn-hover-bg: #097851;
+    --bs-btn-hover-border-color: #097851;
+    --bs-btn-active-bg: #076843;
+    --bs-btn-active-border-color: #076843;
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--vx-bad);
+    --bs-btn-border-color: var(--vx-bad);
+    --bs-btn-hover-bg: #B52830;
+    --bs-btn-hover-border-color: #B52830;
+    --bs-btn-active-bg: #9C2229;
+    --bs-btn-active-border-color: #9C2229;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--vx-bad);
+    --bs-btn-border-color: var(--vx-bad-line);
+    --bs-btn-hover-bg: var(--vx-bad-bg);
+    --bs-btn-hover-color: var(--vx-bad);
+    --bs-btn-hover-border-color: var(--vx-bad);
+    --bs-btn-active-bg: var(--vx-bad-bg);
+    --bs-btn-active-color: var(--vx-bad);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--vx-muted);
+    --bs-btn-border-color: var(--vx-line);
+    --bs-btn-hover-bg: var(--vx-bg);
+    --bs-btn-hover-color: var(--vx-ink);
+    --bs-btn-hover-border-color: var(--vx-faint);
+    --bs-btn-active-bg: var(--vx-blue-50);
+    --bs-btn-active-color: var(--vx-ink);
+}
+
+/* ---------- Forms ---------- */
+.form-control, .form-select {
+    border-radius: var(--vx-r-sm);
+    border-color: var(--vx-line);
+    padding: .6rem .85rem;
+    background-color: #fff;
+}
+
+    .form-control::placeholder {
+        color: var(--vx-faint);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--vx-blue);
+        box-shadow: 0 0 0 4px var(--vx-blue-100);
+    }
+
+.form-label {
+    font-weight: 600;
+    font-size: .875rem;
+    margin-bottom: .4rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--vx-blue);
+    border-color: var(--vx-blue);
+}
+
+.form-check-input:focus {
+    border-color: var(--vx-blue);
+    box-shadow: 0 0 0 4px var(--vx-blue-100);
+}
+
+.input-group-text {
+    border-color: var(--vx-line);
+    background: var(--vx-bg);
+    color: var(--vx-muted);
+}
+
+/* ---------- Cards: hudoud, mish zil ---------- */
+.card {
+    --bs-card-border-color: var(--vx-line);
+    --bs-card-border-radius: var(--vx-r);
+    --bs-card-inner-border-radius: calc(var(--vx-r) - 1px);
+    --bs-card-bg: var(--vx-surface);
+    --bs-card-cap-bg: transparent;
+    box-shadow: none;
+}
+
+    .card.shadow-sm, .card.shadow, .card.shadow-lg {
+        box-shadow: none !important;
+    }
+
+.card-header {
+    font-weight: 700;
+    border-bottom-color: var(--vx-line);
+}
+
+/* ---------- Tables ---------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--vx-ink);
+    --bs-table-border-color: var(--vx-line);
+    --bs-table-hover-bg: var(--vx-blue-50);
+    --bs-table-hover-color: var(--vx-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+    .table > :not(caption) > * > * {
+        padding: .85rem 1rem;
+    }
+
+    .table > thead {
+        --bs-table-bg: var(--vx-bg);
+        --bs-table-color: var(--vx-muted);
+    }
+
+        .table > thead th {
+            font-size: .8125rem;
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--vx-line);
+        }
+    /* iza el project kan ysta3mel table-dark / table-light */
+    .table.table-dark, .table.table-light {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--vx-ink);
+        --bs-table-border-color: var(--vx-line);
+    }
+
+    .table > thead.table-dark, .table > thead.table-light {
+        --bs-table-bg: var(--vx-bg);
+        --bs-table-color: var(--vx-muted);
+        --bs-table-border-color: var(--vx-line);
+    }
+
+.table-responsive {
+    border-radius: var(--vx-r);
+}
+
+/* ---------- Badges: alwan hadye ---------- */
+.badge {
+    font-weight: 700;
+    font-size: .75rem;
+    padding: .4em .75em;
+    border-radius: 999px;
+}
+
+    .badge.bg-success {
+        background-color: var(--vx-ok-bg) !important;
+        color: var(--vx-ok) !important;
+    }
+
+    .badge.bg-danger {
+        background-color: var(--vx-bad-bg) !important;
+        color: var(--vx-bad) !important;
+    }
+
+    .badge.bg-warning {
+        background-color: var(--vx-warn-bg) !important;
+        color: var(--vx-warn) !important;
+    }
+
+    .badge.bg-info {
+        background-color: var(--vx-info-bg) !important;
+        color: var(--vx-info) !important;
+    }
+
+    .badge.bg-primary {
+        background-color: var(--vx-blue-50) !important;
+        color: var(--vx-blue) !important;
+    }
+
+    .badge.bg-secondary {
+        background-color: #E8EDF6 !important;
+        color: var(--vx-muted) !important;
+    }
+
+    .badge.bg-dark {
+        background-color: #DDE4F0 !important;
+        color: var(--vx-ink) !important;
+    }
+
+/* ---------- Alerts ---------- */
+.alert {
+    border-radius: 12px;
+    padding: .85rem 1rem;
+}
+
+.alert-success {
+    --bs-alert-bg: var(--vx-ok-bg);
+    --bs-alert-color: var(--vx-ok);
+    --bs-alert-border-color: var(--vx-ok-line);
+}
+
+.alert-danger {
+    --bs-alert-bg: var(--vx-bad-bg);
+    --bs-alert-color: var(--vx-bad);
+    --bs-alert-border-color: var(--vx-bad-line);
+}
+
+.alert-warning {
+    --bs-alert-bg: var(--vx-warn-bg);
+    --bs-alert-color: var(--vx-warn);
+    --bs-alert-border-color: var(--vx-warn-line);
+}
+
+.alert-info {
+    --bs-alert-bg: var(--vx-info-bg);
+    --bs-alert-color: var(--vx-info);
+    --bs-alert-border-color: var(--vx-info-line);
+}
+
+.alert-light {
+    --bs-alert-bg: #fff;
+    --bs-alert-color: var(--vx-muted);
+    --bs-alert-border-color: var(--vx-line);
+}
+
+/* ---------- Floating things (hone el zil mawjoud) ---------- */
+.dropdown-menu {
+    border-radius: 12px;
+    border-color: var(--vx-line);
+    box-shadow: 0 12px 32px -12px rgba(14, 34, 64, .28);
+}
+
+.modal-content {
+    border: 0;
+    border-radius: var(--vx-r);
+}
+
+/* ---------- Brand ---------- */
+.vx-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--vx-ink);
+    text-decoration: none;
+}
+
+    .vx-brand:hover {
+        color: var(--vx-ink);
+    }
+
+.vx-brand__mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--vx-blue);
+    color: var(--vx-spark);
+    font-size: 1.1rem;
+}
+
+/* ---------- El "live" nokta (mnest3mela ba3den) ---------- */
+.vx-live {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    font-size: .8125rem;
+    color: var(--vx-muted);
+}
+
+    .vx-live::before {
+        content: "";
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background: var(--vx-spark);
+        animation: vx-pulse 2s infinite;
+    }
+
+@keyframes vx-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 200, 61, .6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(255, 200, 61, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 200, 61, 0);
+    }
+}
+
+/* ==========================================================
+   OWNER SHELL (sidebar)
+   ========================================================== */
+body.vx-app {
+    margin: 0;
+}
+
+.vx-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 16px;
+    background: #fff;
+    border-right: 1px solid var(--vx-line);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+}
+
+body.vx-nav-open .vx-sidebar {
+    transform: none;
+}
+
+@media (max-width: 991.98px) {
+    body.vx-nav-open .vx-sidebar {
+        box-shadow: 0 0 48px rgba(14, 34, 64, .3);
+    }
+}
+
+.vx-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    background: rgba(14, 34, 64, .4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
+
+body.vx-nav-open .vx-scrim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.vx-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+    .vx-nav a, .vx-nav button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: var(--vx-r-sm);
+        background: none;
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        color: var(--vx-muted);
+        text-decoration: none;
+        transition: background-color .15s, color .15s;
+    }
+
+    .vx-nav i {
+        font-size: 1.1rem;
+    }
+
+    .vx-nav a:hover, .vx-nav button:hover {
+        background: var(--vx-bg);
+        color: var(--vx-ink);
+    }
+
+    .vx-nav a.active {
+        background: var(--vx-blue-50);
+        color: var(--vx-blue);
+    }
+
+    .vx-nav .vx-danger {
+        color: var(--vx-bad);
+    }
+
+        .vx-nav .vx-danger:hover {
+            background: var(--vx-bad-bg);
+            color: var(--vx-bad);
+        }
+
+.vx-nav--foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--vx-line);
+}
+
+.vx-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--vx-line);
+}
+
+.vx-burger {
+    border: 0;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 8px;
+    color: var(--vx-ink);
+}
+
+.vx-content {
+    min-height: 100vh;
+}
+
+.vx-main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+}
+    /* el safhat el adime btelbes .container, mnshilha */
+    .vx-main .container, .vx-main .container-fluid {
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+        .vx-main .container.mt-5 {
+            margin-top: 0 !important;
+        }
+
+@media (min-width: 992px) {
+    .vx-sidebar {
+        transform: none;
+    }
+
+    .vx-scrim, .vx-topbar {
+        display: none;
+    }
+
+    .vx-content {
+        margin-left: 260px;
+    }
+
+    .vx-main {
+        padding: 40px 40px 64px;
+    }
+}
+
+/* ==========================================================
+   SUBSCRIBER PORTAL SHELL (top bar + tab bar)
+   ========================================================== */
+body.vx-portal {
+    background: var(--vx-bg);
+}
+
+.vx-ptop {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--vx-line);
+}
+
+.vx-ptop__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    max-width: 1040px;
+    height: 60px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.vx-pnav {
+    gap: 4px;
+}
+
+    .vx-pnav a {
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        color: var(--vx-muted);
+        text-decoration: none;
+        transition: background-color .15s, color .15s;
+    }
+
+        .vx-pnav a:hover {
+            color: var(--vx-ink);
+            background: var(--vx-bg);
+        }
+
+        .vx-pnav a.active {
+            background: var(--vx-blue-50);
+            color: var(--vx-blue);
+        }
+
+.vx-ptop__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--vx-muted);
+}
+
+.vx-iconbtn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--vx-line);
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.05rem;
+    color: var(--vx-muted);
+    transition: background-color .15s, color .15s;
+}
+
+    .vx-iconbtn:hover {
+        background: var(--vx-bad-bg);
+        color: var(--vx-bad);
+    }
+
+.vx-pmain {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 20px 112px;
+}
+
+@media (min-width: 768px) {
+    .vx-pmain {
+        padding-bottom: 56px;
+    }
+}
+
+.vx-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--vx-line);
+}
+
+    .vx-tabbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 0;
+        border-radius: 12px;
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--vx-muted);
+        text-decoration: none;
+    }
+
+        .vx-tabbar a i {
+            font-size: 1.3rem;
+        }
+
+        .vx-tabbar a.active {
+            color: var(--vx-blue);
+            background: var(--vx-blue-50);
+        }
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* ==========================================================
+   TASLI7AT (ba3d el soura)
+   ========================================================== */
+
+/* kell el zrar ykounu nafs el tool w el icon ma3 el kalam */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+}
+
+/* Edit: bidal el asfar el sarikh */
+.btn-outline-warning {
+    --bs-btn-color: var(--vx-warn);
+    --bs-btn-border-color: var(--vx-warn-line);
+    --bs-btn-hover-bg: var(--vx-warn-bg);
+    --bs-btn-hover-color: var(--vx-warn);
+    --bs-btn-hover-border-color: var(--vx-warn);
+    --bs-btn-active-bg: var(--vx-warn-bg);
+    --bs-btn-active-color: var(--vx-warn);
+    --bs-btn-active-border-color: var(--vx-warn);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--vx-ok);
+    --bs-btn-border-color: var(--vx-ok-line);
+    --bs-btn-hover-bg: var(--vx-ok-bg);
+    --bs-btn-hover-color: var(--vx-ok);
+    --bs-btn-hover-border-color: var(--vx-ok);
+    --bs-btn-active-bg: var(--vx-ok-bg);
+    --bs-btn-active-color: var(--vx-ok);
+    --bs-btn-active-border-color: var(--vx-ok);
+}
+
+/* zrar el actions bel jadwal: ma3 fara8 ben kell wahed */
+td .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+    td .btn-group > form {
+        display: inline-flex;
+        margin: 0;
+    }
+
+        td .btn-group > .btn,
+        td .btn-group > form > .btn {
+            border-radius: 8px !important;
+            margin: 0 !important;
+        }
+
+/* striping khafif azra2 badal el romadi */
+.table-striped {
+    --bs-table-striped-bg: #F8FAFE;
+    --bs-table-striped-color: var(--vx-ink);
+}
+
+/* el jadwal ma yetla3 men 7oudoud el card */
+.card:has(.table-responsive) {
+    overflow: hidden;
+}
+/* jadwal bi 7oudoud + zil: khalfiye bayda */
+.table-responsive.border {
+    background: var(--vx-surface);
+    border-color: var(--vx-line) !important;
+}
+
+/* panel (card bi zil khafif) lal graph */
+.vx-panel {
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-r);
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(14, 34, 64, .04), 0 8px 24px -16px rgba(14, 34, 64, .18);
+}
+
+/* zerein "toggle" */
+.vx-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--vx-bg);
+    border-radius: 10px;
+}
+
+    .vx-seg button {
+        border: 0;
+        background: transparent;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: .8125rem;
+        font-weight: 600;
+        color: var(--vx-muted);
+        transition: background-color .15s, color .15s;
+    }
+
+        .vx-seg button.active {
+            background: #fff;
+            color: var(--vx-blue);
+            box-shadow: 0 1px 2px rgba(14, 34, 64, .12);
+        }
+
+/* ==========================================================
+   AUTH PAGES (login, register, access, setup)
+   ========================================================== */
+body.vx-auth {
+    margin: 0;
+    background: var(--vx-bg);
+}
+
+.vx-auth__shell {
+    display: grid;
+    min-height: 100vh;
+}
+
+@media (min-width: 992px) {
+    .vx-auth__shell {
+        grid-template-columns: minmax(400px, 5fr) 6fr;
+    }
+}
+
+.vx-auth__brand {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 16px 20px;
+    background: var(--vx-blue);
+    color: #fff;
+}
+
+    .vx-auth__brand .vx-brand {
+        color: #fff;
+    }
+
+    .vx-auth__brand .vx-brand__mark {
+        background: var(--vx-ink);
+        color: var(--vx-spark);
+    }
+
+/* 3al mobile: bas el logo */
+.vx-auth__pitch, .vx-meter {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .vx-auth__brand {
+        padding: 40px 48px;
+    }
+
+    .vx-auth__pitch, .vx-meter {
+        display: block;
+    }
+
+    /* halqat zay el "dial" 7awl el zawiye */
+    .vx-auth__brand::after {
+        content: "";
+        position: absolute;
+        right: -200px;
+        bottom: -200px;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .18);
+        box-shadow: 0 0 0 64px rgba(255, 255, 255, .04), 0 0 0 65px rgba(255, 255, 255, .12);
+        pointer-events: none;
+    }
+}
+
+.vx-auth__pitch h2 {
+    max-width: 16ch;
+    margin-bottom: 1rem;
+    color: #fff;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+}
+
+.vx-auth__pitch p {
+    max-width: 36ch;
+    margin: 0;
+    color: rgba(255, 255, 255, .88);
+}
+
+/* 3addad el kahraba */
+.vx-meter {
+    position: relative;
+    z-index: 1;
+}
+
+    .vx-meter .vx-live {
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, .88);
+    }
+
+.vx-meter__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vx-meter__digits {
+    display: flex;
+    gap: 4px;
+}
+
+    .vx-meter__digits span {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 50px;
+        border-radius: 7px;
+        background: var(--vx-ink);
+        color: #fff;
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+        .vx-meter__digits span.is-dec {
+            background: var(--vx-spark);
+            color: var(--vx-ink);
+        }
+
+.vx-meter__unit {
+    font-weight: 700;
+    color: rgba(255, 255, 255, .88);
+}
+
+/* el form */
+.vx-auth__main {
+    display: grid;
+    place-items: center;
+    padding: 32px 20px 48px;
+}
+
+.vx-auth__card {
+    width: 100%;
+    max-width: 400px;
+}
+
+    .vx-auth__card h1 {
+        letter-spacing: -.02em;
+    }
+
+.vx-avatar {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: var(--vx-blue-50);
+    color: var(--vx-blue);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+/* ==========================================================
+   HOME / DASHBOARD
+   ========================================================== */
+
+/* dokhoul hadi lel safhat: kell block byetla3 baadu */
+.vx-rise {
+    animation: vx-rise .5s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--d, 0s);
+}
+
+@keyframes vx-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* halqat el "dial" 3al panels el zar2a */
+.vx-rings {
+    position: relative;
+    overflow: hidden;
+}
+
+    .vx-rings::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        bottom: -140px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .18);
+        box-shadow: 0 0 0 48px rgba(255, 255, 255, .04), 0 0 0 49px rgba(255, 255, 255, .12);
+        pointer-events: none;
+    }
+
+    .vx-rings > * {
+        position: relative;
+        z-index: 1;
+    }
+
+/* ---------- Home el owner ---------- */
+.vx-home {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 992px) {
+    .vx-home {
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .vx-home__lead {
+        grid-row: 1 / span 3;
+    }
+}
+
+.vx-lead {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-height: 260px;
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--vx-blue);
+    color: #fff;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+
+    .vx-lead:hover {
+        background: var(--vx-blue-600);
+        color: #fff;
+    }
+
+.vx-lead__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--vx-ink);
+    color: var(--vx-spark);
+    font-size: 1.6rem;
+}
+
+.vx-lead h2 {
+    margin: 0 0 .5rem;
+    color: #fff;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.vx-lead p {
+    max-width: 34ch;
+    margin: 0;
+    color: rgba(255, 255, 255, .88);
+}
+
+.vx-lead__go {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+    .vx-lead__go i {
+        transition: transform .2s;
+    }
+
+.vx-lead:hover .vx-lead__go i {
+    transform: translateX(4px);
+}
+
+.vx-tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-r);
+    background: var(--vx-surface);
+    color: var(--vx-ink);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+}
+
+    .vx-tile:hover {
+        border-color: var(--vx-blue);
+        transform: translateY(-1px);
+        color: var(--vx-ink);
+    }
+
+.vx-tile__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 1.3rem;
+}
+
+.vx-tile__icon--blue {
+    background: var(--vx-blue-50);
+    color: var(--vx-blue);
+}
+
+.vx-tile__icon--ok {
+    background: var(--vx-ok-bg);
+    color: var(--vx-ok);
+}
+
+.vx-tile__icon--info {
+    background: var(--vx-info-bg);
+    color: var(--vx-info);
+}
+
+.vx-tile h3 {
+    margin: 0 0 2px;
+    font-size: 1.05rem;
+}
+
+.vx-tile p {
+    margin: 0;
+    font-size: .875rem;
+    color: var(--vx-muted);
+}
+
+.vx-tile__arrow {
+    margin-left: auto;
+    color: var(--vx-faint);
+}
+
+/* ---------- Dashboard el moushtarik ---------- */
+.vx-hero {
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: var(--vx-blue);
+    color: #fff;
+}
+
+.vx-hero__label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, .88);
+}
+
+.vx-hero__amount {
+    font-size: clamp(2.6rem, 9vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.vx-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+    font-size: .875rem;
+    color: rgba(255, 255, 255, .88);
+}
+
+    .vx-hero__facts strong {
+        color: #fff;
+    }
+
+.vx-hero .btn-light {
+    --bs-btn-color: var(--vx-blue);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-color: var(--vx-blue-700);
+    --bs-btn-hover-bg: var(--vx-blue-50);
+    --bs-btn-hover-border-color: var(--vx-blue-50);
+    font-weight: 700;
+}
+
+.vx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+.vx-chip--bad {
+    color: var(--vx-bad);
+}
+
+.vx-chip--ok {
+    color: var(--vx-ok);
+}
+
+.vx-stat {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 3addad el kahraba */
+.vx-odo {
+    display: inline-flex;
+    gap: 4px;
+}
+
+    .vx-odo span {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 44px;
+        border-radius: 7px;
+        background: var(--vx-ink);
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+        .vx-odo span.is-dec {
+            background: var(--vx-spark);
+            color: var(--vx-ink);
+        }
+/* ==========================================================
+   PAGE HEADER + FORMS
+   ========================================================== */
+.vx-pagehead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+    .vx-pagehead h1 {
+        margin: 0;
+    }
+
+.vx-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: 8px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--vx-muted);
+    text-decoration: none;
+}
+
+    .vx-back:hover {
+        color: var(--vx-blue);
+    }
+
+.vx-form {
+    max-width: 640px;
+    padding: 24px;
+}
+
+.vx-form--narrow {
+    max-width: 520px;
+}
+
+@media (min-width: 768px) {
+    .vx-form {
+        padding: 28px;
+    }
+}
+
+.vx-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.vx-form__section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--vx-line);
+}
+
+    .vx-form__section h2 {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+    }
+
+/* el asma2 el ma btetghayyar (EditSubscriber) */
+.vx-readonly {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--vx-bg);
+}
+
+    .vx-readonly label {
+        font-size: .75rem;
+        font-weight: 600;
+        color: var(--vx-muted);
+        margin: 0;
+    }
+
+    .vx-readonly input {
+        padding: 0;
+        font-weight: 700;
+    }
+
+@media (max-width: 575.98px) {
+    .vx-readonly {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* lista "label ..... value" lal profile */
+.vx-dl {
+    margin: 0;
+}
+
+    .vx-dl > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: .7rem 0;
+        border-bottom: 1px solid var(--vx-line);
+    }
+
+        .vx-dl > div:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    .vx-dl dt {
+        font-weight: 500;
+        color: var(--vx-muted);
+    }
+
+    .vx-dl dd {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+    }
+
+.vx-profilehead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+    .vx-profilehead .vx-avatar {
+        margin: 0;
+        flex: none;
+    }
+/* ==========================================================
+   TARIFFS / INVOICES / PAYMENTS
+   ========================================================== */
+
+/* 3enwan + sharh jowwa panel */
+.vx-panel__title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.vx-panel__sub {
+    margin: 0 0 16px;
+    font-size: .875rem;
+    color: var(--vx-muted);
+}
+
+/* halet "fadi" bel jadwal */
+.vx-empty {
+    padding: 48px 16px !important;
+    text-align: center;
+    color: var(--vx-muted);
+}
+
+    .vx-empty i {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 2rem;
+        color: var(--vx-faint);
+    }
+
+/* tabs */
+.vx-tabs {
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--vx-line);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+    .vx-tabs .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        margin-bottom: -1px;
+        padding: 12px 16px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        background: none;
+        font-weight: 600;
+        color: var(--vx-muted);
+    }
+
+        .vx-tabs .nav-link:hover {
+            color: var(--vx-ink);
+        }
+
+        .vx-tabs .nav-link.active {
+            color: var(--vx-blue);
+            border-bottom-color: var(--vx-blue);
+            background: none;
+        }
+
+/* el fatura el matlouba (receipt) */
+.vx-statbox {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--vx-bg);
+    text-align: center;
+}
+
+    .vx-statbox small {
+        display: block;
+        font-weight: 600;
+        color: var(--vx-muted);
+    }
+
+    .vx-statbox strong {
+        font-size: 1.25rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+.vx-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--vx-blue-50);
+    color: var(--vx-blue-700);
+    font-weight: 600;
+}
+
+    .vx-total strong {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        font-variant-numeric: tabular-nums;
+    }
+/* ==========================================================
+   PORTAL: BILLS / READINGS
+   ========================================================== */
+.vx-narrow {
+    max-width: 640px;
+}
+
+/* el filter (All / Unpaid / Paid) kamen links */
+.vx-seg a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--vx-muted);
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+}
+
+    .vx-seg a:hover {
+        color: var(--vx-ink);
+    }
+
+    .vx-seg a.active {
+        background: #fff;
+        color: var(--vx-blue);
+        box-shadow: 0 1px 2px rgba(14, 34, 64, .12);
+    }
+
+/* lista el fawatir */
+.vx-list {
+    display: grid;
+    gap: 10px;
+}
+
+.vx-bill {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-r);
+    background: var(--vx-surface);
+    color: var(--vx-ink);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+}
+
+    .vx-bill:hover {
+        border-color: var(--vx-blue);
+        transform: translateY(-1px);
+        color: var(--vx-ink);
+    }
+
+.vx-bill__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.vx-bill__period {
+    font-weight: 700;
+}
+
+.vx-bill__meta {
+    font-size: .8125rem;
+    color: var(--vx-muted);
+}
+
+.vx-bill__amt {
+    text-align: right;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+    .vx-bill__amt .badge {
+        margin-top: 4px;
+    }
+
+.vx-bill__arrow {
+    color: var(--vx-faint);
+}
+/* ==========================================================
+   DASHBOARD EL OWNER
+   ========================================================== */
+.vx-hero__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+}
+
+    .vx-hero__kpis small {
+        display: block;
+        font-size: .8125rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, .88);
+    }
+
+    .vx-hero__kpis strong {
+        display: block;
+        margin-top: 2px;
+        color: #fff;
+        font-size: clamp(1.15rem, 3.5vw, 1.6rem);
+        font-weight: 800;
+        letter-spacing: -.02em;
+        font-variant-numeric: tabular-nums;
+    }
+
+@media (max-width: 575.98px) {
+    .vx-hero__kpis {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+/* lista "esm ..... qima" */
+.vx-rows > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--vx-line);
+}
+
+    .vx-rows > div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+.vx-rows__name {
+    font-weight: 700;
+}
+
+.vx-rows__meta {
+    font-size: .8125rem;
+    color: var(--vx-muted);
+}
+
+.vx-rows__val {
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.vx-ok-note {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    color: var(--vx-ok);
+}
+/* ==========================================================
+   ANNOUNCEMENTS + ISSUES
+   ========================================================== */
+.vx-notice {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border: 1px solid;
+    border-radius: var(--vx-r);
+}
+
+    .vx-notice > i {
+        flex: none;
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+.vx-notice__title {
+    font-weight: 700;
+}
+
+.vx-notice__msg {
+    white-space: pre-line;
+}
+
+.vx-notice__meta {
+    margin-top: 6px;
+    font-size: .8125rem;
+    opacity: .85;
+}
+
+.vx-notice--outage {
+    background: var(--vx-bad-bg);
+    border-color: var(--vx-bad-line);
+    color: var(--vx-bad);
+}
+
+.vx-notice--maintenance {
+    background: var(--vx-warn-bg);
+    border-color: var(--vx-warn-line);
+    color: var(--vx-warn);
+}
+
+.vx-notice--info {
+    background: var(--vx-info-bg);
+    border-color: var(--vx-info-line);
+    color: var(--vx-info);
+}
+
+.vx-notice--closed {
+    background: var(--vx-bg);
+    border-color: var(--vx-line);
+    color: var(--vx-muted);
+}
+
+/* radd el owner */
+.vx-reply {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--vx-blue-50);
+    color: var(--vx-ink);
+    white-space: pre-line;
+}
+
+    .vx-reply small {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 600;
+        color: var(--vx-blue);
+    }
+
+/* 3adad el mashakel bel sidebar */
+.vx-count {
+    margin-left: auto;
+    min-width: 22px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--vx-bad);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* tab bar el moushtarik: sar fi 5 */
+.vx-tabbar {
+    grid-template-columns: repeat(5, 1fr);
+}
+/* "New updates" pill (live.js) */
+.vx-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 88px;
+    z-index: 1050;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--vx-ink);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px -8px rgba(14, 34, 64, .4);
+}
+
+@media (min-width: 992px) {
+    .vx-pill {
+        bottom: 32px;
+    }
+}

@@ -1,0 +1,197 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.IndexModel
+@using System.Globalization
+@using Voltix.Model
+@{
+    ViewData["Title"] = "Dashboard";
+    var d = Model.Dashboard;
+    var firstName = d.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? d.FullName;
+}
+
+<div class="mb-4 vx-rise">
+    <h1 class="h3 mb-0">Hi, @firstName</h1>
+    <div class="text-muted">@d.GeneratorName</div>
+</div>
+
+<div id="noticeArea">
+    @foreach (var u in Model.UsageAlerts)
+    {
+        <div class="vx-notice vx-notice--maintenance mb-3 vx-rise" role="alert">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <div>
+                <div class="vx-notice__title">Your usage is higher than usual</div>
+                <div class="vx-notice__msg">@u.UsedKwh.ToString("N2") kWh used, about @u.Ratio.ToString("0.0")x what we expected (~@u.ExpectedKwh.ToString("N2") kWh).</div>
+                <div class="vx-notice__meta">@u.CreatedAt.ToLocalTime().ToString("dd/MM HH:mm")</div>
+            </div>
+        </div>
+    }
+    @foreach (var a in Model.Announcements)
+    {
+        <div class="vx-notice @a.Kind.CssClass() mb-3 vx-rise" role="alert">
+            <i class="bi @a.Kind.Icon()"></i>
+            <div>
+                <div class="vx-notice__title">@a.Title</div>
+                <div class="vx-notice__msg">@a.Message</div>
+                <div class="vx-notice__meta">Posted @a.CreatedAt.ToString("dd/MM HH:mm")</div>
+            </div>
+        </div>
+    }
+</div>
+
+<section class="vx-hero vx-rings vx-rise mb-3" style="--d: .05s">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+            <div class="vx-hero__label mb-2">Balance due</div>
+            <div class="vx-hero__amount">@d.UnpaidTotal.ToString("N2")</div>
+            <div class="mt-3">
+                @if (d.UnpaidCount > 0)
+                {
+                    <span class="vx-chip vx-chip--bad">
+                        <i class="bi bi-exclamation-circle-fill"></i>@d.UnpaidCount unpaid @(d.UnpaidCount == 1 ? "bill" : "bills")
+                    </span>
+                }
+                else
+                {
+                    <span class="vx-chip vx-chip--ok">
+                        <i class="bi bi-check-circle-fill"></i>All paid up
+                    </span>
+                }
+            </div>
+        </div>
+
+        <a class="btn btn-light btn-lg" asp-area="Portal" asp-page="/Bills/Index"
+           asp-route-filter="@(d.UnpaidCount > 0 ? "Unpaid" : "All")">View bills</a>
+    </div>
+
+    <div class="vx-hero__facts">
+        <span>Meter <strong>@d.MeterNumber</strong></span>
+        <span>Amperage <strong>@d.Amperage A</strong></span>
+        <span>Since <strong>@d.SubscriptionStartDate.ToString("dd/MM/yyyy")</strong></span>
+    </div>
+</section>
+
+<div class="row g-3 mb-3">
+
+    <div class="col-md-6 vx-rise" style="--d: .1s">
+        <div class="vx-panel h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="text-muted mb-0">Latest bill</h6>
+                <a asp-area="Portal" asp-page="/Bills/Index" class="small fw-semibold">All bills</a>
+            </div>
+
+            @if (d.LastInvoice == null)
+            {
+                <p class="text-muted mb-0">No bills yet.</p>
+            }
+            else
+            {
+                var inv = d.LastInvoice;
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="vx-stat">@((inv.IsPaid ? inv.TotalAmount : inv.Remaining).ToString("N2"))</div>
+                    @if (inv.IsPaid)
+                    {
+                        <span class="badge bg-success">Paid</span>
+                    }
+                    else if (inv.AmountPaid > 0)
+                    {
+                        <span class="badge bg-warning text-dark">Partial</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Unpaid</span>
+                    }
+                </div>
+                @if (!inv.IsPaid && inv.AmountPaid > 0)
+                {
+                    <div class="small text-muted">remaining of @inv.TotalAmount.ToString("N2")</div>
+                }
+                <div class="small text-muted mt-1">
+                    @inv.StartDate.ToString("dd/MM/yyyy") → @inv.EndDate.ToString("dd/MM/yyyy")
+                    · @inv.TotalKwhUsed.ToString("N2") kWh
+                </div>
+                <a asp-area="Portal" asp-page="/Bills/Details" asp-route-id="@inv.Id"
+                   class="btn btn-sm btn-outline-primary mt-3">View details</a>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-6 vx-rise" style="--d: .15s">
+      <div id="liveReading" class="h-100">
+        <div class="vx-panel h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="text-muted mb-0">Latest meter reading</h6>
+                <a asp-area="Portal" asp-page="/Readings" class="small fw-semibold">All readings</a>
+            </div>
+
+            @if (d.LastReading == null)
+            {
+                <p class="text-muted mb-0">No readings yet.</p>
+            }
+            else
+            {
+                var r = d.LastReading;
+                var readingText = r.CurrentReading.ToString("N2", CultureInfo.InvariantCulture);
+                var digits = Math.Round(r.CurrentReading, 1)
+                    .ToString("00000.0", CultureInfo.InvariantCulture)
+                    .Replace(".", "");
+
+                <div class="d-flex align-items-center gap-2">
+                    <div class="vx-odo" role="img" aria-label="Current reading @readingText kWh">
+                        @for (var i = 0; i < digits.Length; i++)
+                        {
+                            <span class="@(i == digits.Length - 1 ? "is-dec" : "")">@digits[i]</span>
+                        }
+                    </div>
+                    <span class="fw-bold text-muted">kWh</span>
+                </div>
+                <div class="small text-muted mt-3">
+                    Used @r.Consumption.ToString("N2") kWh since the last reading
+                    · @r.ReadingDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                </div>
+            }
+        </div>
+      </div>
+    </div>
+
+</div>
+
+<div class="vx-rise" style="--d: .2s">
+  <div id="liveChart">
+@if (Model.Chart.Labels.Count > 0)
+{
+    <div>
+        <div class="vx-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-0">Recent usage</h5>
+                    <div class="small text-muted">Last @Model.Chart.Labels.Count readings</div>
+                </div>
+                <a asp-area="Portal" asp-page="/Readings" class="btn btn-sm btn-outline-primary">See all</a>
+            </div>
+            <div style="position: relative; height: 200px;">
+                <canvas id="dashChart" role="img" aria-label="Chart of my recent usage"
+                        data-vx-chart="single" data-vx-max-ticks="4"
+                        data-vx-chart-data="@Json.Serialize(Model.Chart).ToString()"></canvas>
+            </div>
+        </div>
+    </div>
+}
+  </div>
+</div>
+
+@section Scripts {
+    <script>
+        VoltixLive.on('announcementsChanged', function () {
+            VoltixLive.refreshRegion('#noticeArea');
+        });
+        VoltixLive.on('usageAlert', function () {
+            VoltixLive.refreshRegion('#noticeArea');
+        });
+        VoltixLive.on('readingAdded', function () {
+            VoltixLive.refreshRegion(['#liveReading', '#liveChart']);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="~/js/reading-chart.js" asp-append-version="true"></script>
+}

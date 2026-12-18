@@ -1,0 +1,130 @@
+﻿@page
+@model Voltix.Pages.GenerateInvoiceModel
+@{
+    ViewData["Title"] = "Invoices";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h2">Invoices</h1>
+        <p class="text-muted mb-0">Issue today's invoices, publish them, or generate one for a single meter.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <form method="post" asp-page-handler="GenerateDueToday">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-lightning-charge-fill"></i>Issue today's due invoices
+            </button>
+        </form>
+
+        <form method="post" asp-page-handler="PublishToday">
+            <button type="submit" class="btn btn-outline-primary"
+                    onclick="return confirm('Are you sure you want to publish today\'s invoices to subscribers?');">
+                <i class="bi bi-send-check-fill"></i>Publish today's invoices
+            </button>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="vx-panel mb-4">
+    <h2 class="vx-panel__title">Single invoice</h2>
+    <p class="vx-panel__sub">Calculate and generate an invoice for one meter.</p>
+
+    <form method="post" asp-page-handler="Single" class="row g-2">
+        <div class="col-md">
+            <label asp-for="MeterNumber" class="visually-hidden">Meter number</label>
+            <input asp-for="MeterNumber" class="form-control form-control-lg" placeholder="Meter number, e.g. 106" required />
+        </div>
+        <div class="col-md-auto">
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-calculator"></i>Generate invoice
+            </button>
+        </div>
+    </form>
+</div>
+
+@if (Model.GeneratedInvoice != null)
+{
+    var inv = Model.GeneratedInvoice;
+    <div class="vx-panel mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <h2 class="h5 mb-0">Invoice #@inv.Id</h2>
+                <div class="small text-muted">
+                    Meter @inv.MeterNumber · Issued @inv.IssueDate.ToString("yyyy-MM-dd HH:mm")
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="badge @(inv.IsPublished ? "bg-info" : "bg-warning")">@(inv.IsPublished ? "Published" : "Draft")</span>
+                <span class="badge @(inv.IsPaid ? "bg-success" : "bg-danger")">@(inv.IsPaid ? "Paid" : "Unpaid")</span>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-sm-4"><div class="vx-statbox"><small>Start reading</small><strong>@inv.StartKwh.ToString("N2")</strong></div></div>
+            <div class="col-sm-4"><div class="vx-statbox"><small>End reading</small><strong>@inv.EndKwh.ToString("N2")</strong></div></div>
+            <div class="col-sm-4"><div class="vx-statbox"><small>Used (kWh)</small><strong>@inv.TotalKwhUsed.ToString("N2")</strong></div></div>
+        </div>
+
+        <div class="vx-total">
+            <span>Total amount due</span>
+            <strong>$@inv.TotalAmount.ToString("F2")</strong>
+        </div>
+    </div>
+}
+
+@if (Model.TodayGeneratedInvoices.Count > 0)
+{
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0">Issued today</h2>
+        <span class="text-muted small">@Model.TodayGeneratedInvoices.Count invoices</span>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded border mb-4">
+        <table class="table table-hover mb-0 text-center align-middle">
+            <thead>
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Subscriber</th>
+                    <th>Meter</th>
+                    <th>Consumption</th>
+                    <th>Total</th>
+                    <th>Issued</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.TodayGeneratedInvoices)
+                {
+                    <tr>
+                        <td class="fw-bold">#@item.InvoiceId</td>
+                        <td>@item.SubscriberName</td>
+                        <td><span class="badge bg-secondary">@item.MeterNumber</span></td>
+                        <td>@item.TotalKwhUsed kWh</td>
+                        <td class="fw-bold">$@item.TotalAmount.ToString("F2")</td>
+                        <td>@item.IssueDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

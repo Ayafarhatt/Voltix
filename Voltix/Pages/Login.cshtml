@@ -1,0 +1,36 @@
+﻿@page
+@model Voltix.Pages.LoginModel
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Owner login";
+}
+
+<h1 class="h3 mb-1">Welcome back</h1>
+<p class="text-muted mb-4">Sign in to manage your generator.</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-circle me-1"></i>@Model.ErrorMessage
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label">Email address</label>
+        <input asp-for="Input.Email" type="email" class="form-control" placeholder="name@example.com" autocomplete="email" required />
+        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="Input.Password" class="form-label">Password</label>
+        <input asp-for="Input.Password" type="password" class="form-control" placeholder="Your password" autocomplete="current-password" required />
+        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100">Sign in</button>
+</form>
+
+<p class="text-muted small text-center mt-4 mb-0">
+    New generator owner? <a asp-page="/Register" class="fw-semibold">Create an account</a>
+</p>

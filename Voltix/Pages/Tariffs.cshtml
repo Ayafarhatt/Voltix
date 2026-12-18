@@ -1,0 +1,115 @@
+﻿@page
+@model Pages.TariffsModel
+@{
+    ViewData["Title"] = "Tariffs";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h2">Tariffs</h1>
+        <p class="text-muted mb-0">One rate per kWh for everyone, plus a fixed fee for each amperage.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@Model.SuccessMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+
+        <div class="vx-panel mb-4">
+            <h2 class="vx-panel__title">Rate per kWh</h2>
+            <p class="vx-panel__sub">Applies to every tariff at once.</p>
+
+            <form method="post" asp-page-handler="UpdateGlobalRate">
+                <label class="form-label" for="globalRate">Universal rate ($ per kWh)</label>
+                <div class="input-group">
+                    <input id="globalRate" name="globalRatePerKwh" value="@Model.GlobalRatePerKwh"
+                           class="form-control" placeholder="e.g. 0.10" type="number" step="0.01" required />
+                    <button type="submit" class="btn btn-primary">Update all</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="vx-panel">
+            <h2 class="vx-panel__title">Add or update an amperage</h2>
+            <p class="vx-panel__sub">Set the fixed monthly fee for an amperage.</p>
+
+            <form method="post" asp-page-handler="SaveAmperage">
+                <div class="mb-3">
+                    <label asp-for="NewTariff.Amperage" class="form-label">Amperage (A)</label>
+                    <input asp-for="NewTariff.Amperage" name="newTariff.Amperage" class="form-control"
+                           placeholder="e.g. 5, 10, 15" type="number" step="any" />
+                    <span asp-validation-for="NewTariff.Amperage" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NewTariff.FixedFee" class="form-label">Fixed monthly fee ($)</label>
+                    <input asp-for="NewTariff.FixedFee" name="newTariff.FixedFee" class="form-control"
+                           placeholder="e.g. 25.00" type="number" step="0.01" />
+                    <span asp-validation-for="NewTariff.FixedFee" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-save"></i>Save tariff
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="table-responsive shadow-sm rounded border">
+            <table class="table table-hover mb-0 text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>Amperage</th>
+                        <th>Rate / kWh</th>
+                        <th>Fixed fee</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ExistingTariffs.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="4" class="vx-empty">
+                                <i class="bi bi-tag"></i>
+                                No tariffs yet. Use the form to add your first one.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.ExistingTariffs)
+                        {
+                            <tr>
+                                <td class="fw-bold">@item.Amperage A</td>
+                                <td>$@item.RatePerKwh.ToString("F2")</td>
+                                <td>$@item.FixedFee.ToString("F2")</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,106 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.ReadingsModel
+@{
+    ViewData["Title"] = "Meter Readings";
+    var r = Model.Readings;
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h3 mb-0">Meter readings</h1>
+    </div>
+</div>
+
+<div id="liveReadings">
+@if (Model.Chart.Labels.Count > 0)
+{
+    <div class="vx-panel mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="vx-panel__title mb-0">My usage</h2>
+                <div class="small text-muted">Last @Model.Chart.Labels.Count readings</div>
+            </div>
+            <div class="vx-seg" role="group" aria-label="Chart type">
+                <button type="button" class="active" data-metric="consumption">Used</button>
+                <button type="button" data-metric="reading">Meter</button>
+            </div>
+        </div>
+        <div style="position: relative; height: 260px;">
+            <canvas id="readingsChart" role="img" aria-label="Chart of my meter readings"
+                    data-vx-chart="single" data-vx-toggle="true"
+                    data-vx-chart-data="@Json.Serialize(Model.Chart).ToString()"></canvas>
+        </div>
+    </div>
+}
+
+@if (r.TotalCount == 0)
+{
+    <div class="vx-panel vx-empty">
+        <i class="bi bi-speedometer2"></i>
+        No readings yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded border">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th class="text-end">Previous</th>
+                    <th class="text-end">Current</th>
+                    <th class="text-end">Used (kWh)</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in r.Items)
+                {
+                    <tr>
+                        <td>@item.ReadingDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end">@item.PreviousReading.ToString("N2")</td>
+                        <td class="text-end">@item.CurrentReading.ToString("N2")</td>
+                        <td class="text-end fw-bold">@item.Consumption.ToString("N2")</td>
+                        <td>
+                            @if (item.IsAutomated)
+                            {
+                                <span class="badge bg-info">Meter</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Manual</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-muted small">Page @r.Page of @r.TotalPages · @r.TotalCount readings</span>
+        <div class="d-flex gap-2">
+            @if (r.HasPrevious)
+            {
+                <a asp-area="Portal" asp-page="/Readings" asp-route-pageNumber="@(r.Page - 1)"
+                   class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i>Previous</a>
+            }
+            @if (r.HasNext)
+            {
+                <a asp-area="Portal" asp-page="/Readings" asp-route-pageNumber="@(r.Page + 1)"
+                   class="btn btn-sm btn-outline-secondary">Next<i class="bi bi-arrow-right"></i></a>
+            }
+        </div>
+    </div>
+}
+</div>
+
+@section Scripts {
+    <script>
+        VoltixLive.on('readingAdded', function () {
+            VoltixLive.refreshRegion('#liveReadings');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="~/js/reading-chart.js" asp-append-version="true"></script>
+}

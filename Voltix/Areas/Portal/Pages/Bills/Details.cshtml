@@ -1,0 +1,148 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.Bills.DetailsModel
+@using System.Globalization
+@using Voltix.Model
+@{
+    ViewData["Title"] = "Bill details";
+    var b = Model.Bill;
+    var remainingText = b.Remaining.ToString("0.00", CultureInfo.InvariantCulture);
+}
+
+<div class="vx-narrow">
+    <a class="vx-back" asp-area="Portal" asp-page="/Bills/Index"><i class="bi bi-arrow-left"></i>Bills</a>
+
+    @if (!string.IsNullOrEmpty(Model.PayError))
+    {
+        <div class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.PayError
+        </div>
+    }
+
+    <div id="liveBill">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-0">Bill #@b.Id</h1>
+                <div class="text-muted small">Issued @b.IssueDate.ToString("dd/MM/yyyy")</div>
+            </div>
+            @if (b.IsPaid)
+            {
+                <span class="badge bg-success fs-6">Paid</span>
+            }
+            else if (b.AmountPaid > 0)
+            {
+                <span class="badge bg-warning text-dark fs-6">Partially paid</span>
+            }
+            else
+            {
+                <span class="badge bg-danger fs-6">Unpaid</span>
+            }
+        </div>
+
+        <div class="vx-total mb-4">
+            <span>Total amount</span>
+            <strong>@b.TotalAmount.ToString("N2")</strong>
+        </div>
+
+        @if (!b.IsPaid && b.AmountPaid > 0)
+        {
+            <div class="vx-panel mb-3">
+                <dl class="vx-dl mb-0">
+                    <div><dt>Paid so far</dt><dd>@b.AmountPaid.ToString("N2")</dd></div>
+                    <div><dt>Remaining</dt><dd class="fw-bold">@b.Remaining.ToString("N2")</dd></div>
+                </dl>
+            </div>
+        }
+
+        @if (b.Remaining > 0)
+        {
+            <div class="vx-panel mb-3">
+                <h2 class="vx-panel__title mb-3">Pay online</h2>
+
+                @if (b.Remaining < DetailsModel.MinOnlineAmount)
+                {
+                    <p class="text-muted mb-0">
+                        The remaining balance ($@remainingText) is below the online minimum
+                        ($@DetailsModel.MinOnlineAmount.ToString("0.00", CultureInfo.InvariantCulture)). Please pay it to your collector.
+                    </p>
+                }
+                else
+                {
+                    <form method="post" asp-page-handler="Pay" asp-route-id="@b.Id">
+                        <label class="form-label" for="payAmount">Amount (USD)</label>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text">$</span>
+                            <input id="payAmount" name="Amount" type="number" inputmode="decimal" class="form-control"
+                                   step="0.01"
+                                   min="@DetailsModel.MinOnlineAmount.ToString("0.00", CultureInfo.InvariantCulture)"
+                                   max="@remainingText"
+                                   value="@remainingText" required />
+                        </div>
+                        <div class="form-text mb-3">
+                            Pay all or part of it: from $@DetailsModel.MinOnlineAmount.ToString("0.00", CultureInfo.InvariantCulture)
+                            up to $@remainingText. You'll pay on Stripe's secure page.
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-credit-card me-1"></i>Pay</button>
+                    </form>
+                }
+            </div>
+        }
+
+        <div class="vx-panel mb-3">
+            <h2 class="vx-panel__title mb-3">Consumption</h2>
+            <dl class="vx-dl">
+                <div><dt>Meter number</dt><dd>@b.MeterNumber</dd></div>
+                <div><dt>Period</dt><dd>@b.StartDate.ToString("dd/MM/yyyy") → @b.EndDate.ToString("dd/MM/yyyy")</dd></div>
+                <div><dt>Start reading</dt><dd>@b.StartKwh.ToString("N2") kWh</dd></div>
+                <div><dt>End reading</dt><dd>@b.EndKwh.ToString("N2") kWh</dd></div>
+                <div><dt>Total used</dt><dd>@b.TotalKwhUsed.ToString("N2") kWh</dd></div>
+            </dl>
+        </div>
+
+        <div class="vx-panel mb-3">
+            <h2 class="vx-panel__title mb-3">Tariff</h2>
+            <dl class="vx-dl">
+                <div><dt>Amperage</dt><dd>@b.TariffAmperage A</dd></div>
+                <div><dt>Rate per kWh</dt><dd>@b.RatePerKwh.ToString("N2")</dd></div>
+                <div><dt>Fixed fee</dt><dd>@b.FixedFee.ToString("N2")</dd></div>
+            </dl>
+        </div>
+
+        @if (b.Payments.Any())
+        {
+            <div class="vx-panel mb-3">
+                <h2 class="vx-panel__title mb-3">Payments</h2>
+                <div class="vx-rows">
+                    @foreach (var p in b.Payments)
+                    {
+                        <div>
+                            <div>
+                                <div class="vx-rows__name">@p.Method.Label()</div>
+                                <div class="vx-rows__meta">@p.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                            </div>
+                            <div class="vx-rows__val">@p.AppliedAmount.ToString("N2")</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (b.IsPaid)
+        {
+            <div class="vx-panel">
+                <h2 class="vx-panel__title mb-3">Payment</h2>
+                <dl class="vx-dl">
+                    <div><dt>Paid on</dt><dd>@(b.PaymentDate?.ToString("dd/MM/yyyy") ?? "-")</dd></div>
+                    <div><dt>Method</dt><dd>@(b.PaymentMethod?.Label() ?? "-")</dd></div>
+                </dl>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        VoltixLive.on('paymentReceived', function () {
+            VoltixLive.refreshRegion('#liveBill');
+        });
+    </script>
+}

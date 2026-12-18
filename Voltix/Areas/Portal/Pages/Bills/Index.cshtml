@@ -1,0 +1,65 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.Bills.IndexModel
+@using Voltix.DTO
+@{
+    ViewData["Title"] = "My Bills";
+}
+
+<div class="vx-pagehead">
+    <div>
+        <h1 class="h3 mb-0">My bills</h1>
+    </div>
+
+    <div class="vx-seg" role="group" aria-label="Filter bills">
+        <a asp-area="Portal" asp-page="/Bills/Index" asp-route-filter="All"
+           class="@(Model.Filter == BillFilter.All ? "active" : "")">All</a>
+        <a asp-area="Portal" asp-page="/Bills/Index" asp-route-filter="Unpaid"
+           class="@(Model.Filter == BillFilter.Unpaid ? "active" : "")">Unpaid</a>
+        <a asp-area="Portal" asp-page="/Bills/Index" asp-route-filter="Paid"
+           class="@(Model.Filter == BillFilter.Paid ? "active" : "")">Paid</a>
+    </div>
+</div>
+
+@if (!Model.Bills.Any())
+{
+    <div class="vx-panel vx-empty">
+        <i class="bi bi-receipt"></i>
+        No bills found.
+    </div>
+}
+else
+{
+    <div class="vx-list">
+        @foreach (var b in Model.Bills)
+        {
+            <a class="vx-bill" asp-area="Portal" asp-page="/Bills/Details" asp-route-id="@b.Id">
+                <div class="vx-bill__main">
+                    <div class="vx-bill__period">@b.StartDate.ToString("dd/MM/yyyy") → @b.EndDate.ToString("dd/MM/yyyy")</div>
+                    <div class="vx-bill__meta">@b.TotalKwhUsed.ToString("N2") kWh · Issued @b.IssueDate.ToString("dd/MM/yyyy")</div>
+                </div>
+
+                <div class="vx-bill__amt">
+                    <div>@((b.IsPaid ? b.TotalAmount : b.Remaining).ToString("N2"))</div>
+                    @if (!b.IsPaid && b.AmountPaid > 0)
+                    {
+                        <div class="small text-muted">of @b.TotalAmount.ToString("N2")</div>
+                    }
+                    @if (b.IsPaid)
+                    {
+                        <span class="badge bg-success">Paid</span>
+                    }
+                    else if (b.AmountPaid > 0)
+                    {
+                        <span class="badge bg-warning text-dark">Partial</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Unpaid</span>
+                    }
+                </div>
+
+                <i class="bi bi-chevron-right vx-bill__arrow"></i>
+            </a>
+        }
+    </div>
+}

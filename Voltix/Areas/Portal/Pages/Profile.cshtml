@@ -1,0 +1,67 @@
+﻿@page
+@model Voltix.Areas.Portal.Pages.ProfileModel
+@{
+    ViewData["Title"] = "My Profile";
+    var s = Model.Info;
+    var fullName = $"{s.FirstName} {s.FatherName} {s.LastName}".Trim();
+    var initial = string.IsNullOrWhiteSpace(s.FirstName) ? "?" : s.FirstName.Trim().Substring(0, 1).ToUpper();
+}
+
+<div class="vx-profilehead vx-rise">
+    <div class="vx-avatar" aria-hidden="true">@initial</div>
+    <div>
+        <h1 class="h3 mb-0">@fullName</h1>
+        <div class="text-muted">@s.Owner?.GeneratorName</div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6 vx-rise" style="--d: .05s">
+        <div class="vx-panel h-100">
+            <h6 class="text-muted mb-3">Subscription</h6>
+            <dl class="vx-dl">
+                <div><dt>Phone</dt><dd>@s.PhoneNumber</dd></div>
+                <div><dt>Meter number</dt><dd>@s.MeterNumber</dd></div>
+                <div><dt>Amperage</dt><dd>@s.Amperage A</dd></div>
+                <div><dt>Generator</dt><dd>@s.Owner?.GeneratorName</dd></div>
+                <div><dt>Subscribed since</dt><dd>@s.SubscriptionStartDate.ToString("dd/MM/yyyy")</dd></div>
+            </dl>
+            <p class="text-muted small mt-3 mb-0">To change these details, contact your generator owner.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 vx-rise" style="--d: .1s">
+        <div class="vx-panel h-100">
+            <h6 class="text-muted mb-3">Account</h6>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.NewPassword" class="form-label">New password <span class="text-muted small fw-normal">(optional)</span></label>
+                    <input asp-for="Input.NewPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.NewPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.ConfirmNewPassword" class="form-label">Confirm new password</label>
+                    <input asp-for="Input.ConfirmNewPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmNewPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="vx-form__section mt-4 pt-4">
+                    <label asp-for="Input.CurrentPassword" class="form-label">Current password</label>
+                    <input asp-for="Input.CurrentPassword" type="password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Input.CurrentPassword" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4">Save changes</button>
+            </form>
+        </div>
+    </div>
+</div>

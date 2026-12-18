@@ -1,0 +1,23 @@
+@page
+@model Voltix.Areas.Portal.Pages.Bills.PaymentSuccessModel
+@{
+    ViewData["Title"] = "Payment received";
+    var b = Model.Bill;
+}
+
+<div class="vx-narrow">
+    <div class="vx-panel text-center">
+        <div class="vx-notice vx-notice--info mb-3 text-start" role="status">
+            <i class="bi bi-hourglass-split"></i>
+            <div>
+                <div class="vx-notice__title">Thanks, we're confirming your payment</div>
+                <div class="vx-notice__msg">
+                    Your bank has approved it. Bill #@b.Id will update in a few seconds, once the payment is confirmed.
+                </div>
+            </div>
+        </div>
+
+        <a class="btn btn-primary" asp-area="Portal" asp-page="/Bills/Details" asp-route-id="@b.Id">Back to bill #@b.Id</a>
+        <a class="btn btn-outline-secondary" asp-area="Portal" asp-page="/Bills/Index">All bills</a>
+    </div>
+</div>
