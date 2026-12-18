@@ -104,10 +104,47 @@ namespace Voltix.Services
             var since = DateTime.UtcNow.AddHours(-RecentHours);
             return await _context.UsageAlerts
                 .AsNoTracking()
-                .Where(a => a.SubscriberId == subscriberId && a.CreatedAt >= since)
+                .Where(a => a.SubscriberId == subscriberId && a.CreatedAt >= since && a.DismissedBySubscriberAt == null)
                 .OrderByDescending(a => a.CreatedAt)
                 .Take(RecentCount)
                 .ToListAsync();
+        }
+
+        public async Task<bool> DismissAsync(int subscriberId, int alertId)
+        {
+            var alert = await _context.UsageAlerts
+                .FirstOrDefaultAsync(a => a.Id == alertId && a.SubscriberId == subscriberId);
+
+            if (alert == null)
+                return false;
+
+            // marra wahde bas: iza dagat marratayn ma fi chi yetghayyar
+            if (alert.DismissedBySubscriberAt == null)
+            {
+                alert.DismissedBySubscriberAt = DateTime.UtcNow;
+                await _context.SaveChangesAsync();
+                await _notifier.UsageAlertChangedForSubscriberAsync(subscriberId);
+            }
+
+            return true;
+        }
+
+        public async Task<bool> MarkReviewedAsync(int ownerId, int alertId)
+        {
+            var alert = await _context.UsageAlerts
+                .FirstOrDefaultAsync(a => a.Id == alertId && a.OwnerId == ownerId);
+
+            if (alert == null)
+                return false;
+
+            if (alert.ReviewedByOwnerAt == null)
+            {
+                alert.ReviewedByOwnerAt = DateTime.UtcNow;
+                await _context.SaveChangesAsync();
+                await _notifier.UsageAlertChangedForOwnerAsync(ownerId);
+            }
+
+            return true;
         }
     }
 }

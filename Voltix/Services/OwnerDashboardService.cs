@@ -10,7 +10,7 @@ namespace Voltix.Services
         private const int TopCount = 5;          // kam wahed bel lista
         private const int SilentAfterHours = 24; // meter "sāket" iza ma ba3at men hal modde
 
-        private const int UnusualHours = 24;     // kam sa3a nraje3 la wara bel tanbihat
+        private const int UnusualDays = 7;       // kam youm nraje3 la wara bel tanbihat
 
         private readonly AppDbContext _context;
 
@@ -116,23 +116,26 @@ namespace Voltix.Services
                 LastReadingAt = x.LastReading
             }).ToList();
 
-            // ---------- 3b) Istihlak ghayr 3adi (akhir 24 sa3a) ----------
-            var alertsSince = DateTime.UtcNow.AddHours(-UnusualHours);
+            // ---------- 3b) Istihlak ghayr 3adi (akhir 7 ayyam; elli ma etraje3 awwalan) ----------
+            var alertsSince = DateTime.UtcNow.AddDays(-UnusualDays);
 
             var unusualUsage = await _context.UsageAlerts
                 .AsNoTracking()
                 .Where(a => a.OwnerId == ownerId && a.CreatedAt >= alertsSince)
-                .OrderByDescending(a => a.CreatedAt)
+                .OrderBy(a => a.ReviewedByOwnerAt != null)    // elli ma etraje3 foq
+                .ThenByDescending(a => a.CreatedAt)
                 .Take(TopCount)
                 .Select(a => new UnusualUsageDto
                 {
+                    Id = a.Id,
                     SubscriberId = a.SubscriberId,
                     Name = (a.Subscriber.FirstName + " " + a.Subscriber.LastName).Trim(),
                     MeterNumber = a.Subscriber.MeterNumber,
                     Ratio = a.Ratio,
                     UsedKwh = a.UsedKwh,
                     ExpectedKwh = a.ExpectedKwh,
-                    CreatedAt = a.CreatedAt
+                    CreatedAt = a.CreatedAt,
+                    ReviewedByOwnerAt = a.ReviewedByOwnerAt
                 })
                 .ToListAsync();
 

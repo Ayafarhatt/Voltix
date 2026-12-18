@@ -28,6 +28,7 @@
 
     public class UnusualUsageDto
     {
+        public int Id { get; set; }
         public int SubscriberId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string MeterNumber { get; set; } = string.Empty;
@@ -35,6 +36,9 @@
         public decimal UsedKwh { get; set; }
         public decimal ExpectedKwh { get; set; }
         public DateTime CreatedAt { get; set; }   // UTC
+        public DateTime? ReviewedByOwnerAt { get; set; }   // UTC
+
+        public bool IsReviewed => ReviewedByOwnerAt != null;
     }
 
     public class SilentMeterDto

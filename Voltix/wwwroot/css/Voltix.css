@@ -1652,6 +1652,11 @@ body.vx-auth {
     font-weight: 600;
     color: var(--vx-ok);
 }
+
+/* tanbih etraje3 (Reviewed): baqi bel lista bas bahet */
+.vx-rows > div.is-reviewed {
+    opacity: .55;
+}
 /* ==========================================================
    ANNOUNCEMENTS + ISSUES
    ========================================================== */

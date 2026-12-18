@@ -18,11 +18,15 @@
     {
         <div class="vx-notice vx-notice--maintenance mb-3 vx-rise" role="alert">
             <i class="bi bi-lightning-charge-fill"></i>
-            <div>
+            <div class="flex-grow-1">
                 <div class="vx-notice__title">Your usage is higher than usual</div>
                 <div class="vx-notice__msg">@u.UsedKwh.ToString("N2") kWh used, about @u.Ratio.ToString("0.0")x what we expected (~@u.ExpectedKwh.ToString("N2") kWh).</div>
-                <div class="vx-notice__meta">@u.CreatedAt.ToLocalTime().ToString("dd/MM HH:mm")</div>
+                <div class="vx-notice__meta">@u.CreatedAt.ToLocalTime().ToString("dd/MM HH:mm") · hides on its own after 24 hours</div>
             </div>
+            <form method="post" asp-area="Portal" asp-page="/Index" asp-page-handler="DismissAlert" asp-route-id="@u.Id"
+                  data-vx-async="#noticeArea" data-vx-remove=".vx-notice" class="align-self-center">
+                <button type="submit" class="btn btn-sm btn-outline-dark">Got it</button>
+            </form>
         </div>
     }
     @foreach (var a in Model.Announcements)
@@ -180,6 +184,7 @@
 </div>
 
 @section Scripts {
+    <script src="~/js/async-actions.js" asp-append-version="true"></script>
     <script>
         VoltixLive.on('announcementsChanged', function () {
             VoltixLive.refreshRegion('#noticeArea');

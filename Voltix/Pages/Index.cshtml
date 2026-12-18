@@ -116,7 +116,7 @@
             </div>
 
             <div id="usageAlertArea">
-                <h6 class="text-muted">Unusual usage (last 24h)</h6>
+                <h6 class="text-muted">Unusual usage (last 7 days)</h6>
                 @if (!d.UnusualUsage.Any())
                 {
                     <div class="vx-ok-note mb-4"><i class="bi bi-check-circle-fill"></i>Nothing unusual.</div>
@@ -126,7 +126,7 @@
                     <div class="vx-rows mb-4">
                         @foreach (var x in d.UnusualUsage)
                         {
-                            <div>
+                            <div class="@(x.IsReviewed ? "is-reviewed" : "")">
                                 <div>
                                     <div class="vx-rows__name">@x.Name</div>
                                     <div class="vx-rows__meta">Meter @x.MeterNumber · @x.UsedKwh.ToString("N2") vs ~@x.ExpectedKwh.ToString("N2") kWh</div>
@@ -134,6 +134,17 @@
                                 <div class="text-end">
                                     <div class="vx-rows__val">@x.Ratio.ToString("0.0")x</div>
                                     <div class="vx-rows__meta">@x.CreatedAt.ToLocalTime().ToString("dd/MM HH:mm")</div>
+                                    @if (x.IsReviewed)
+                                    {
+                                        <div class="vx-rows__meta"><i class="bi bi-check2"></i> Reviewed</div>
+                                    }
+                                    else
+                                    {
+                                        <form method="post" asp-page-handler="ReviewAlert" asp-route-id="@x.Id"
+                                              data-vx-async="#usageAlertArea" class="mt-1">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary py-0">Reviewed</button>
+                                        </form>
+                                    }
                                 </div>
                             </div>
                         }
@@ -198,6 +209,7 @@
 </div>
 
 @section Scripts {
+    <script src="~/js/async-actions.js" asp-append-version="true"></script>
     <script>
         VoltixLive.on('usageAlert', function () {
             VoltixLive.refreshRegion('#usageAlertArea');

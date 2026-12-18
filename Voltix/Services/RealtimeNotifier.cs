@@ -42,6 +42,13 @@ namespace Voltix.Services
             await SafeSendAsync(RealtimeGroups.Subscriber(subscriberId), "usageAlert", null);
         }
 
+        // El owner 3amal "Reviewed" / el moushtarik 3amal "Got it": bas el "isharet", nafs el event, bala data
+        public Task UsageAlertChangedForOwnerAsync(int ownerId) =>
+            SafeSendAsync(RealtimeGroups.Owner(ownerId), "usageAlert", null);
+
+        public Task UsageAlertChangedForSubscriberAsync(int subscriberId) =>
+            SafeSendAsync(RealtimeGroups.Subscriber(subscriberId), "usageAlert", null);
+
         // Iza el live fashal, el 3amaliye el asliye (save) ma lezem tefshal
         private async Task SafeSendAsync(string group, string method, object? payload)
         {

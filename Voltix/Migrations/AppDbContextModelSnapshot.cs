@@ -436,6 +436,9 @@ namespace Voltix.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DismissedBySubscriberAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal>("ExpectedKwh")
                         .HasColumnType("decimal(18,2)");
 
@@ -444,6 +447,9 @@ namespace Voltix.Migrations
 
                     b.Property<decimal>("Ratio")
                         .HasColumnType("decimal(9,1)");
+
+                    b.Property<DateTime?>("ReviewedByOwnerAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("SubscriberId")
                         .HasColumnType("int");

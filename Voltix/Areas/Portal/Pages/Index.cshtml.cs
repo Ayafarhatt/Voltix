@@ -24,6 +24,16 @@ namespace Voltix.Areas.Portal.Pages
         public List<Announcement> Announcements { get; set; } = new();
         public List<UsageAlert> UsageAlerts { get; set; } = new();
 
+        // "Got it": bas la tanbihat el moushtarik el logged-in
+        public async Task<IActionResult> OnPostDismissAlertAsync(int id)
+        {
+            await _usageAlerts.DismissAsync(SubscriberId, id);
+
+            return Request.Headers["X-Requested-With"] == "fetch"
+                ? new NoContentResult()
+                : RedirectToPage();
+        }
+
         public async Task<IActionResult> OnGetAsync()
         {
             var dashboard = await _portalService.GetDashboardAsync(SubscriberId);
